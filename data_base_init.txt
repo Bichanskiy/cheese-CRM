@@ -1,0 +1,72 @@
+-- Создание перечислений (Enum) для статусов задач и ролей пользователей
+CREATE TYPE task_status AS ENUM ('ожидается', 'в выполнении', 'выполнено');
+CREATE TYPE user_role AS ENUM ('сыродел', 'технолог', 'администратор', 'управляющий'); -- роли можно скорректировать под ваши нужды
+
+-- 1. Таблица поставщиков молока
+CREATE TABLE suppliers (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL -- Название
+);
+
+-- 2. Таблица партий молока
+CREATE TABLE milk_batches (
+    id SERIAL PRIMARY KEY,
+    supplier_id INTEGER NOT NULL REFERENCES suppliers(id) ON DELETE RESTRICT, -- id поставщика
+    acceptance_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- дата приемки
+    volume NUMERIC(10, 2) NOT NULL, -- объём (в литрах)
+    temperature NUMERIC(4, 1), -- температура (°C)
+    fat_percentage NUMERIC(4, 2), -- жирность (%)
+    protein_percentage NUMERIC(4, 2), -- белок (%)
+    acidity NUMERIC(5, 2) -- кислотность (°T или pH)
+);
+
+-- 3. Таблица справочника названий сыров
+CREATE TABLE cheese_types (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE -- название сыра (камамбер, тильзитер и т.д.)
+);
+
+-- 4. Таблица партий сыра
+CREATE TABLE cheese_batches (
+    id SERIAL PRIMARY KEY,
+    milk_batch_id INTEGER NOT NULL REFERENCES milk_batches(id) ON DELETE RESTRICT, -- id молока
+    cheese_type_id INTEGER NOT NULL REFERENCES cheese_types(id) ON DELETE RESTRICT, -- id названия
+    production_date DATE NOT NULL DEFAULT CURRENT_DATE, -- дата изготовления
+    weight NUMERIC(10, 2) NOT NULL, -- вес (в кг)
+    location VARCHAR(255) NOT NULL -- где находится (камера созревания, склад и т.д.)
+);
+
+-- 5. Таблица правил аффинажа (регламент ухода за сыром)
+CREATE TABLE affinage_rules (
+    id SERIAL PRIMARY KEY,
+    cheese_type_id INTEGER NOT NULL REFERENCES cheese_types(id) ON DELETE CASCADE, -- тип сыра
+    action_name VARCHAR(255) NOT NULL, -- название действия (переворот, обмывка солевым раствором и т.д.)
+    repeat_every_days INTEGER NOT NULL -- через сколько дней повторять
+);
+
+-- 6. Таблица пользователей системы
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    login VARCHAR(100) NOT NULL UNIQUE, -- логин
+    password_hash VARCHAR(255) NOT NULL, -- пароль (хранить рекомендуется в захешированном виде)
+    session_token VARCHAR(255), -- сессия
+    role VARCHAR(50) NOT NULL -- роль
+);
+
+-- 7. Журнал задач (запланированные и выполненные работы по аффинажу)
+CREATE TABLE task_log (
+    id SERIAL PRIMARY KEY,
+    cheese_batch_id INTEGER NOT NULL REFERENCES cheese_batches(id) ON DELETE CASCADE, -- id сыра, с которым проводили
+    affinage_rule_id INTEGER NOT NULL REFERENCES affinage_rules(id) ON DELETE RESTRICT, -- id правила аффинажа
+    planned_date DATE NOT NULL, -- плановая дата, когда нужно сделать
+    status task_status NOT NULL DEFAULT 'ожидается', -- статус (ожидается, в выполнении, выполнено)
+    execution_time TIMESTAMP, -- время выполнения
+    executed_by INTEGER REFERENCES users(id) ON DELETE SET NULL -- кто выполнил (id пользователя)
+);
+
+-- Создание индексов для ускорения поиска по внешним ключам и датам
+CREATE INDEX idx_milk_batches_supplier ON milk_batches(supplier_id);
+CREATE INDEX idx_cheese_batches_milk ON cheese_batches(milk_batch_id);
+CREATE INDEX idx_cheese_batches_type ON cheese_batches(cheese_type_id);
+CREATE INDEX idx_task_log_cheese ON task_log(cheese_batch_id);
+CREATE INDEX idx_task_log_status_date ON task_log(status, planned_date);
