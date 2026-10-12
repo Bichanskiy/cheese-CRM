@@ -28,5 +28,4 @@ public class SuppliersController {
         suppliersRepository.deleteById(id);
     }
 
-
 }
