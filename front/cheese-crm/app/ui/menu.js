@@ -20,7 +20,7 @@ export function Menu() {
             <Link className={getLinkClass("/tasks")} href="/tasks">Задачи аффинажа</Link>
             <Link className={getLinkClass("/racks")} href="/racks">Камеры и стеллажи</Link>
             <Link className={getLinkClass("/suppliers")} href="/suppliers">Поставщики</Link>
-            <p className="main-menu__worker">role<br/>name</p>
+            <p className="main-menu__worker">Главный технолог<br/>[ФИО]</p>
         </nav>
     )
 }

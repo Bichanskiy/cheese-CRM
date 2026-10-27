@@ -1,10 +1,13 @@
-import { Manrope } from "next/font/google";
+import { Manrope, Sans } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 
 
 const manrope = Manrope({
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
+  weight: ['400', '700'],
+  style: 'normal',
+  display: 'swap',
 });
 
 export const metadata = {
@@ -15,8 +18,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   
   return (
-    <html lang="en" className={manrope.className}>
-      <body>
+    <html lang="en" style={{backgroundColor: "#ededed"}}>
+      <body className={manrope.className}>
         {children}
       </body>
     </html>
