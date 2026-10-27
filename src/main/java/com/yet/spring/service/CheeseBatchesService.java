@@ -53,7 +53,7 @@ public class CheeseBatchesService {
         cheese.setWeight(weight);
         cheese.setLocation(location);
 
-        cheeseBatchesRepository.save(cheese);
-        taskLogService.addTaskAfterCheeseCreating(cheese);
+        CheeseBatches savedCheese = cheeseBatchesRepository.save(cheese);
+        taskLogService.addTaskAfterCheeseCreating(savedCheese);
     }
 }

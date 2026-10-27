@@ -15,6 +15,17 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class MilkBatches {
 
+    public MilkBatches(Suppliers supplier, LocalDateTime acceptanceDate, BigDecimal volume,
+                       BigDecimal temperature, BigDecimal fatPercentage,  BigDecimal proteinPercentage, BigDecimal acidity) {
+        this.acceptanceDate = acceptanceDate;
+        this.volume = volume;
+        this.temperature = temperature;
+        this.acidity = acidity;
+        this.proteinPercentage = proteinPercentage;
+        this.fatPercentage = fatPercentage;
+        this.supplier =  supplier;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
