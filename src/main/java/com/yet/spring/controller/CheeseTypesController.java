@@ -2,6 +2,7 @@ package com.yet.spring.controller;
 
 import com.yet.spring.entity.CheeseTypes;
 import com.yet.spring.repository.CheeseTypesRepository;
+import com.yet.spring.service.CheeseTypesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,15 +12,15 @@ import java.util.List;
 @RequestMapping("/api/cheese_types")
 public class CheeseTypesController {
     @Autowired
-    private CheeseTypesRepository cheeseTypesRepository;
+    private CheeseTypesService cheeseTypesService;
 
     @GetMapping
     public List<CheeseTypes> getAllCheeseTypes() {
-        return cheeseTypesRepository.findAll();
+        return cheeseTypesService.getCheeseTypes();
     }
 
     @PostMapping
-    public CheeseTypes addCheeseType(@RequestBody CheeseTypes cheeseTypes) {
-        return cheeseTypesRepository.save(cheeseTypes);
+    public void addCheeseType(@RequestBody CheeseTypes cheeseTypes) {
+        cheeseTypesService.addCheeseType(cheeseTypes);
     }
 }

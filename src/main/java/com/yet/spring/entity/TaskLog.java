@@ -1,5 +1,6 @@
 package com.yet.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.yet.spring.enums.TaskStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -23,10 +24,12 @@ public class TaskLog {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cheese_batch_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private CheeseBatches cheeseBatch;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "affinage_rule_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private AffinageRules affinageRule;
 
     @Column(name = "planned_date", nullable = false)
@@ -42,6 +45,7 @@ public class TaskLog {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "executed_by")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Users executedBy;
 
     @PrePersist

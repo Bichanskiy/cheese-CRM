@@ -1,5 +1,6 @@
 package com.yet.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,12 +16,24 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class MilkBatches {
 
+    public MilkBatches(Suppliers supplier, LocalDateTime acceptanceDate, BigDecimal volume,
+                       BigDecimal temperature, BigDecimal fatPercentage,  BigDecimal proteinPercentage, BigDecimal acidity) {
+        this.acceptanceDate = acceptanceDate;
+        this.volume = volume;
+        this.temperature = temperature;
+        this.acidity = acidity;
+        this.proteinPercentage = proteinPercentage;
+        this.fatPercentage = fatPercentage;
+        this.supplier =  supplier;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "supplier_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Suppliers supplier;
 
     @Column(name = "acceptance_date", nullable = false)

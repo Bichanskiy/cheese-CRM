@@ -2,6 +2,7 @@ package com.yet.spring.controller;
 
 import com.yet.spring.entity.Suppliers;
 import com.yet.spring.repository.SuppliersRepository;
+import com.yet.spring.service.SuppliersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,21 +12,21 @@ import java.util.List;
 @RequestMapping("/api/suppliers")
 public class SuppliersController {
     @Autowired
-    private SuppliersRepository suppliersRepository;
+    private SuppliersService suppliersService;
 
     @GetMapping
     public List<Suppliers> getAllSuppliers(){
-        return suppliersRepository.findAll();
+        return suppliersService.getAllSuppliers();
     }
 
     @PostMapping
-    public Suppliers saveSuppliers(@RequestBody Suppliers suppliers){
-        return suppliersRepository.save(suppliers);
+    public void saveSuppliers(@RequestBody Suppliers supplier){
+        suppliersService.addSupplier(supplier);
     }
 
     @DeleteMapping("/{id}")
     public void deleteSuppliers(@PathVariable Long id){
-        suppliersRepository.deleteById(id);
+        suppliersService.deleteSuppliersById(id);
     }
 
 }

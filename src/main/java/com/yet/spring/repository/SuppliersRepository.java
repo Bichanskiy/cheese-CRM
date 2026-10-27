@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SuppliersRepository extends JpaRepository<Suppliers, Long> {
+    Suppliers getSupplierById(Long id);
 }
