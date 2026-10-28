@@ -1,5 +1,6 @@
 import { supplierResponseSchema } from "@/util/schemas/response-schemas";
 import { supplierRequestSchema } from "../schemas/request-schemas";
+import { idSchema } from "@/util/z-utils";
 
 const serverIP = process.env.SERVER_IP
 
@@ -19,4 +20,14 @@ export async function addSupplier(input) {
     })
 
     if (!res.ok) throw new Error(`Server error (${res.status})`);
+}
+
+export async function deleteSupplier(id) {
+    const supplierId = idSchema.parse(id)
+    
+    const res = await fetch(`${serverIP}/api/suppliers/${id}`, {
+        method: "DELETE"
+    })
+
+    if (!res.ok) throw new Error("Cannot delete the supplier")
 }
