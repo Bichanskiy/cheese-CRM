@@ -13,7 +13,7 @@ export const milkBatchRequestSchema = z.object({
 }) 
 
 
-export const cheeseBatchRequestSchem = z.object({
+export const cheeseBatchRequestSchema = z.object({
     milkBatchId: z.number.int().positive("Choose milk batch"),
     cheeseTypeId: z.number.int().positive("Choose cheese type"),
     weight: decimal(10, 2).nonnegative("Weight must be non negative"),
@@ -25,4 +25,14 @@ export const affinageRuleRequestSchema = z.object({
     cheeseTypeId: z.number().int().positive("Choose cheese type"),
     actionName: z.string(),
     repeat: z.number() //repeat per day
+})
+
+
+export const cheeseTypeRequestSchema = z.object({
+    name: z.string().trim().min(1, "Please give a type")
+})
+
+
+export const supplierRequestSchema = z.object({
+    name: z.string().trim().min(1, "Please give a supplier")
 })
