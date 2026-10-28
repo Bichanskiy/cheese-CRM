@@ -1,4 +1,4 @@
-import { supplierResponseSchema } from "./response-schemas"
+import { supplierResponseSchema } from "@/util/schemas/response-schemas";
 
 const serverIP = process.env.SERVER_IP
 

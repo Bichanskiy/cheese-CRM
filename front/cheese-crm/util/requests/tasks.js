@@ -1,4 +1,4 @@
-import { taskLogsResponseSchema } from "./response-schemas";
+import { taskLogsResponseSchema } from "@/util/schemas/response-schemas";
 
 const serverIP = process.env.SERVER_IP
 

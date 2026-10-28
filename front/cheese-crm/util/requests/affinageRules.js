@@ -1,4 +1,4 @@
-import { affinageRuleResponseSchema } from "./response-schemas";
+import { affinageRuleResponseSchema } from "@/util/schemas/response-schemas";
 
 const serverIP = process.env.SERVER_IP
 

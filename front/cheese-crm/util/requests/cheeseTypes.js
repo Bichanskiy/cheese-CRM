@@ -1,4 +1,4 @@
-import { cheeseTypeResponseSchema } from "./response-schemas";
+import { cheeseTypeResponseSchema } from "@/util/schemas/response-schemas";
 
 const serverIP = process.env.SERVER_IP
 

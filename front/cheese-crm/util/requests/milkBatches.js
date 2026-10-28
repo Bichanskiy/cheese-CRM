@@ -1,4 +1,4 @@
-import { milkBatchResponseSchema } from "./response-schemas"
+import { milkBatchResponseSchema } from "@/util/schemas/response-schemas";
 
 const serverIP = process.env.SERVER_IP
 
