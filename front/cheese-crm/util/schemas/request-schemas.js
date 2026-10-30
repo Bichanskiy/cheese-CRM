@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { decimal,  localDateTime} from "./z-utils"
+import { decimal,  localDateTime} from "@/util/z-utils"
 
 
 export const milkBatchRequestSchema = z.object({
@@ -14,8 +14,8 @@ export const milkBatchRequestSchema = z.object({
 
 
 export const cheeseBatchRequestSchema = z.object({
-    milkBatchId: z.number.int().positive("Choose milk batch"),
-    cheeseTypeId: z.number.int().positive("Choose cheese type"),
+    milkBatchId: z.number().int().positive("Choose milk batch"),
+    cheeseTypeId: z.number().int().positive("Choose cheese type"),
     weight: decimal(10, 2).nonnegative("Weight must be non negative"),
     location: z.string().min(1, "Choose location").max(255)
 })

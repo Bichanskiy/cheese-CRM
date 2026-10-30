@@ -1,10 +1,9 @@
 import { milkBatchResponseSchema } from "@/util/schemas/response-schemas";
 import { milkBatchRequestSchema } from "@/util/schemas/request-schemas";
-
-const serverIP = process.env.SERVER_IP
+import { apiUrl } from "@/util/requests/api";
 
 export async function fetchMilkBatches() {
-    const res = await fetch(`${serverIP}/api/milk`)
+    const res = await fetch(apiUrl("milk"))
     if (!res.ok) throw new Error("Error occured during milk batches fetching");
     return milkBatchResponseSchema.parse(await res.json())
 }
@@ -12,7 +11,7 @@ export async function fetchMilkBatches() {
 export async function addMilkBatch(input) {
     const body = milkBatchRequestSchema.parse(input)
 
-    const res = await fetch(`${serverIP}/api/milk`,{
+    const res = await fetch(apiUrl("milk"),{
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body)

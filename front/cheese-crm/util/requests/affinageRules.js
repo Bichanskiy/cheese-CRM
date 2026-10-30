@@ -1,10 +1,9 @@
 import { affinageRuleResponseSchema } from "@/util/schemas/response-schemas";
 import { affinageRuleRequestSchema } from "../schemas/request-schemas";
-
-const serverIP = process.env.SERVER_IP
+import { apiUrl } from "@/util/requests/api";
 
 export async function fetchAffinageRules() {
-    const res = await fetch(`${serverIP}/api/affinage`)
+    const res = await fetch(apiUrl("affinage"))
     if (!res.ok) throw new Error("Error occured during affinage rules fetching");
     return affinageRuleResponseSchema.parse(await res.json())
 }
@@ -12,7 +11,7 @@ export async function fetchAffinageRules() {
 export async function addAffinageRule(input) {
     const body = affinageRuleRequestSchema.parse(input)
 
-    const res = await fetch(`${serverIP}/api/affinage`,{
+    const res = await fetch(apiUrl("affinage"),{
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body)

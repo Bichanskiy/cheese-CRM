@@ -1,11 +1,10 @@
 import { supplierResponseSchema } from "@/util/schemas/response-schemas";
 import { supplierRequestSchema } from "../schemas/request-schemas";
 import { idSchema } from "@/util/z-utils";
-
-const serverIP = process.env.SERVER_IP
+import { apiUrl } from "@/util/requests/api";
 
 export async function fetchSuppliers() {
-    const res = await fetch(`${serverIP}/api/suppliers`)
+    const res = await fetch(apiUrl("suppliers"))
     if (!res.ok) throw new Error("Error occured during suppliers fetching");
     return supplierResponseSchema.parse(await res.json())
 }
@@ -13,7 +12,7 @@ export async function fetchSuppliers() {
 export async function addSupplier(input) {
     const body = supplierRequestSchema.parse(input)
 
-    const res = await fetch(`${serverIP}/api/suppliers`,{
+    const res = await fetch(apiUrl("suppliers"),{
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body)
@@ -25,7 +24,7 @@ export async function addSupplier(input) {
 export async function deleteSupplier(id) {
     const supplierId = idSchema.parse(id)
     
-    const res = await fetch(`${serverIP}/api/suppliers/${id}`, {
+    const res = await fetch(apiUrl(`suppliers/${supplierId}`), {
         method: "DELETE"
     })
 

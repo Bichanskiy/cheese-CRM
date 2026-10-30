@@ -44,6 +44,7 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  z-index: 10;
 }
 
 .dashboard-view__accept-batch {
@@ -224,6 +225,14 @@
   border-radius: 50%;
   background: currentColor;
   content: "";
+}
+
+.dashboard-view__accept-batch-wrapper {
+  width: 100%;
+  height: 100%;
+  background-color: beige;
+  opacity: 50%;
+  position: fixed ;
 }
 
 .dashboard-view__timeline-item--complete {

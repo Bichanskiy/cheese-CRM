@@ -1,10 +1,9 @@
 import { taskLogsResponseSchema } from "@/util/schemas/response-schemas";
 import { idSchema } from "@/util/z-utils";
-
-const serverIP = process.env.SERVER_IP
+import { apiUrl } from "@/util/requests/api";
 
 export async function fetchTasks() {
-    const res = await fetch(`${serverIP}/api/tasks`);
+    const res = await fetch(apiUrl("tasks"));
     if (!res.ok) throw new Error("Error occured during tasks fetching");
     return taskLogsResponseSchema.parse(await res.json());
 }
@@ -12,7 +11,7 @@ export async function fetchTasks() {
 export async function completeTask(id) {
     const taskId = idSchema.parse(id)
     
-    const res = await fetch(`${serverIP}/api/tasks/${taskId}/complete`, {
+    const res = await fetch(apiUrl(`tasks/${taskId}/complete`), {
         method: "POST"
     })
 
