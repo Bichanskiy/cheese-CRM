@@ -1,11 +1,11 @@
-import { cheeseTypeResponseSchema } from "@/util/schemas/response-schemas";
+import { cheeseTypesResponseSchema } from "@/util/schemas/response-schemas";
 import { cheeseTypeRequestSchema } from "@/util/schemas/request-schemas";
 import { apiUrl } from "@/util/requests/api";
 
 export async function fetchCheeseTypes() {
     const res = await fetch(apiUrl("cheese_types"))
     if (!res.ok) throw new Error("Error occured during cheese types fetching");
-    return cheeseTypeResponseSchema.parse(await res.json())
+    return cheeseTypesResponseSchema.parse(await res.json())
 }
 
 export async function addCheeseType(input) {

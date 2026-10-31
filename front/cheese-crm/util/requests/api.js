@@ -1,5 +1,5 @@
 export function apiUrl(path) {
-    const serverIP = process.env.SERVER_IP;
+    const serverIP = process.env.NEXT_PUBLIC_SERVER_IP || process.env.SERVER_IP;
     if (!serverIP) throw new Error("SERVER_IP is not configured");
 
     const serverAddress = serverIP.includes("://") ? serverIP : `http://${serverIP}`;

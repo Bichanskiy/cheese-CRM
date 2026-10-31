@@ -1,4 +1,4 @@
-import { supplierResponseSchema } from "@/util/schemas/response-schemas";
+import { suppliersResponseSchema } from "@/util/schemas/response-schemas";
 import { supplierRequestSchema } from "../schemas/request-schemas";
 import { idSchema } from "@/util/z-utils";
 import { apiUrl } from "@/util/requests/api";
@@ -6,7 +6,7 @@ import { apiUrl } from "@/util/requests/api";
 export async function fetchSuppliers() {
     const res = await fetch(apiUrl("suppliers"))
     if (!res.ok) throw new Error("Error occured during suppliers fetching");
-    return supplierResponseSchema.parse(await res.json())
+    return suppliersResponseSchema.parse(await res.json())
 }
 
 export async function addSupplier(input) {

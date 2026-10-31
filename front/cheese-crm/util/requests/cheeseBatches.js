@@ -1,4 +1,5 @@
 import { cheeseBatchesResponseSchema } from "@/util/schemas/response-schemas";
+import { cheeseBatchRequestSchema } from "@/util/schemas/request-schemas";
 import { cheeseBatchResponseSchema } from "@/util/schemas/response-schemas";
 import { apiUrl } from "@/util/requests/api";
 
@@ -9,7 +10,7 @@ export async function fetchCheeseBatches() {
 }
 
 export async function addCheeseBatch(input) {
-    const body = cheeseBatchResponseSchema.parse(input)
+    const body = cheeseBatchRequestSchema.parse(input)
 
     const res = await fetch(apiUrl("cheese"),{
         method: "POST",

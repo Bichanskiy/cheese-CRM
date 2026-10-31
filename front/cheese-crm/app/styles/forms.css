@@ -6,6 +6,7 @@
   place-items: center;
   padding: 16px;
   background: rgb(20 30 24 / 42%);
+  backdrop-filter: blur(2px);
 }
 
 .form-bg {
@@ -59,6 +60,13 @@
 
 .form-message--success {
   color: rgb(31 107 63);
+}
+
+.form-hint {
+  margin: 0;
+  color: rgb(74 90 80);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .form-actions {
