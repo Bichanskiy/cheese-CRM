@@ -47,10 +47,11 @@ export default function View() {
     load();
   }, []);
 
-  const paginatedTasks = tasks.slice((page - 1) * pageSize, page * pageSize);
-  const totalPages = Math.max(1, Math.ceil(tasks.length / pageSize));
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const todayTasks = tasks.filter((t) => t.plannedDate === todayStr);
+  const paginatedTasks = todayTasks.slice((page - 1) * pageSize, page * pageSize);
+  const totalPages = Math.max(1, Math.ceil(todayTasks.length / pageSize));
   const completedToday = todayTasks.filter((t) => t.status === 'COMPLETED').length;
   const overdueTasks = tasks.filter((t) => t.status === 'PENDING' && t.plannedDate < todayStr).length;
   const firstBatch = cheeseBatches[0] || tasks[0]?.cheeseBatch;
@@ -91,6 +92,11 @@ export default function View() {
                   <table className="dashboard-view__tasks-table">
                     <thead><tr><th>Сыр</th><th>Место</th><th>Операция</th><th>Исполнитель</th><th>Статус</th></tr></thead>
                     <tbody>
+                      {!todayTasks.length && (
+                        <tr>
+                          <td colSpan={5}>На сегодня задач нет.</td>
+                        </tr>
+                      )}
                       {paginatedTasks.map((task) => {
                         const batch = cheeseBatches.find((cheeseBatch) => cheeseBatch.id === task.cheeseBatch?.id)
                           || task.cheeseBatch;
@@ -126,7 +132,7 @@ export default function View() {
                     </tbody>
                   </table>
                 </div>
-                <div className="pagination" style={{ display: 'flex', gap: '8px', marginTop: '12px', alignItems: 'center' }}>
+                <div className="dashboard-view__pagination" style={{ display: 'flex', gap: '8px', marginTop: '12px', alignItems: 'center' }}>
                   <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="form-button form-button--secondary" style={{ padding: '4px 10px', fontSize: '13px' }}>Назад</button>
                   <span style={{ fontSize: '13px', color: 'rgb(74, 90, 80)' }}>Страница {page} из {totalPages}</span>
                   <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages} className="form-button form-button--primary" style={{ padding: '4px 10px', fontSize: '13px' }}>Вперёд</button>

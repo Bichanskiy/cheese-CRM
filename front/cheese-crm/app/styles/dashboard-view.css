@@ -130,6 +130,10 @@
   font-size: 12px;
 }
 
+.dashboard-view__pagination button:disabled {
+  cursor:default;
+}
+
 .dashboard-view__table-scroll {
   overflow-x: auto;
 }
