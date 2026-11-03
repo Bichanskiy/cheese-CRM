@@ -1,0 +1,330 @@
+.dashboard-view__wrapper {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: rgb(243, 245, 240);
+}
+
+.dashboard-view__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dashboard-view__date {
+  min-height: 18px;
+  color: rgb(74, 90, 80);
+  font-size: 13px;
+}
+
+.dashboard-view__title {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 29px;
+  line-height: 1.15;
+}
+
+.dashboard-view__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dashboard-view__accept-batch,
+.dashboard-view__new-cook {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.dashboard-view__accept-batch {
+  border: 1px solid rgb(31, 61, 46);
+  background: #fff;
+  color: rgb(31, 61, 46);
+}
+
+.dashboard-view__new-cook {
+  border: 1px solid rgb(31, 61, 46);
+  background: rgb(31, 61, 46);
+  color: #fff;
+}
+
+.dashboard-view__accept-batch:hover,
+.dashboard-view__new-cook:hover {
+  filter: brightness(0.96);
+}
+
+.dashboard-view__accept-batch:focus-visible,
+.dashboard-view__new-cook:focus-visible {
+  outline: 3px solid rgb(242, 193, 78);
+  outline-offset: 2px;
+}
+
+.dashboard-view__statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dashboard-view__statistic-card {
+  min-height: 92px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-view__statistic-key {
+  color: rgb(74, 90, 80);
+  font-size: 12px;
+}
+
+.dashboard-view__statistic-value {
+  margin-top: 2px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dashboard-view__statistic-value--complete {
+  color: rgb(31, 107, 63);
+}
+
+.dashboard-view__statistic-value--overdue {
+  color: rgb(163, 58, 18);
+}
+
+.dashboard-view__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.dashboard-view__tasks-card,
+.dashboard-view__passport-card {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-view__section-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.dashboard-view__selection-hint {
+  margin: -6px 0 12px;
+  color: rgb(74, 90, 80);
+  font-size: 12px;
+}
+
+.dashboard-view__pagination button:disabled {
+  cursor:default;
+}
+
+.dashboard-view__table-scroll {
+  overflow-x: auto;
+}
+
+.dashboard-view__tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.dashboard-view__tasks-table th {
+  padding: 9px 6px;
+  color: rgb(48, 57, 51);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-view__tasks-table td {
+  padding: 11px 6px;
+  border-top: 1px solid rgb(226, 231, 225);
+  vertical-align: middle;
+}
+
+.dashboard-view__tasks-table th:first-child,
+.dashboard-view__tasks-table td:first-child {
+  padding-left: 6px;
+}
+
+.dashboard-view__task-row {
+  cursor: pointer;
+}
+
+.dashboard-view__task-row:hover td,
+.dashboard-view__task-row:focus-visible td {
+  background: rgb(243, 245, 240);
+}
+
+.dashboard-view__task-row--selected td {
+  background: rgb(222, 240, 227);
+}
+
+.dashboard-view__task-row:focus-visible {
+  outline: 2px solid rgb(31, 61, 46);
+  outline-offset: -2px;
+}
+
+.dashboard-view__batch-number {
+  font-weight: 700;
+}
+
+.dashboard-view__status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dashboard-view__status--complete {
+  background: rgb(222, 240, 227);
+  color: rgb(31, 107, 63);
+}
+
+.dashboard-view__status--waiting {
+  background: rgb(255, 235, 185);
+  color: rgb(116, 77, 0);
+}
+
+.dashboard-view__status--overdue {
+  background: rgb(250, 222, 211);
+  color: rgb(163, 58, 18);
+}
+
+.dashboard-view__passport-label {
+  color: rgb(74, 90, 80);
+  font-size: 12px;
+}
+
+.dashboard-view__passport-title {
+  margin: 10px 0 12px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.dashboard-view__passport-details {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-view__timeline {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgb(226, 231, 225);
+  list-style: none;
+}
+
+.dashboard-view__timeline-item {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.dashboard-view__timeline-item::before {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.dashboard-view__accept-batch-wrapper {
+  width: 100%;
+  height: 100%;
+  background-color: beige;
+  opacity: 50%;
+  position: fixed ;
+}
+
+.dashboard-view__timeline-item--complete {
+  color: rgb(31, 107, 63);
+}
+
+.dashboard-view__timeline-item--current {
+  color: rgb(180, 119, 0);
+}
+
+.dashboard-view__timeline-item--planned {
+  color: rgb(151, 164, 155);
+}
+
+@media (max-width: 1000px) {
+  .dashboard-view__wrapper {
+    padding: 26px 24px;
+  }
+
+  .dashboard-view__content {
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-view__tasks-card,
+  .dashboard-view__passport-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-view__wrapper {
+    min-height: auto;
+    padding: 24px 18px;
+  }
+
+  .dashboard-view__header {
+    align-items: flex-start;
+  }
+
+  .dashboard-view__title {
+    font-size: 26px;
+  }
+
+  .dashboard-view__statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-view__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .dashboard-view__actions {
+    width: 100%;
+  }
+
+  .dashboard-view__actions button {
+    flex: 1;
+    padding: 0 10px;
+  }
+
+  .dashboard-view__tasks-table {
+    min-width: 500px;
+  }
+}
