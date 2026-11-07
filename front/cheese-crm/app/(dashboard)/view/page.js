@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchTasks } from '@/util/requests/tasks';
 import { fetchCheeseBatches } from '@/util/requests/cheeseBatches';
 import '../../styles/dashboard-view.css';
@@ -32,8 +31,10 @@ export default function View() {
   const [selectedBatchId, setSelectedBatchId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [page, setPage] = useState(1);
   const pageSize = 5;
+  const reloadData = useCallback(() => setReloadKey((key) => key + 1), []);
 
   useEffect(() => {
     async function load() {
@@ -45,7 +46,7 @@ export default function View() {
       finally { setLoading(false); }
     }
     load();
-  }, []);
+  }, [reloadKey]);
 
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -63,8 +64,18 @@ export default function View() {
 
   return (
     <div style={{ width: '100%' }}>
-      {acceptBatchOpen && <AddMilkBatchForm onClose={() => setAcceptBatchOpen(false)} />}
-      {newCookOpen && <AddCheeseBatchForm onClose={() => setNewCookOpen(false)} />}
+      {acceptBatchOpen && (
+        <AddMilkBatchForm
+          onClose={() => setAcceptBatchOpen(false)}
+          onSuccess={reloadData}
+        />
+      )}
+      {newCookOpen && (
+        <AddCheeseBatchForm
+          onClose={() => setNewCookOpen(false)}
+          onSuccess={reloadData}
+        />
+      )}
       <main className="dashboard-view__wrapper">
         <header className="dashboard-view__header">
           <div>
