@@ -1,14 +1,22 @@
-
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchTasks } from '@/util/requests/tasks';
 import { fetchCheeseBatches } from '@/util/requests/cheeseBatches';
+import '../../styles/dashboard-common.css';
 import '../../styles/dashboard-view.css';
 import { AddCheeseBatchForm, AddMilkBatchForm } from '@/app/ui/Forms';
 
 function formatDate(date) {
-  return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(date).filter(({ type }) => ['day', 'month', 'year'].includes(type)).map(({ value }) => value).join(' ');
+  const dateParts = new Intl.DateTimeFormat('ru-RU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).formatToParts(date);
+  return dateParts
+    .filter(({ type }) => ['day', 'month', 'year'].includes(type))
+    .map(({ value }) => value)
+    .join(' ');
 }
 
 function statusType(status) {
@@ -32,20 +40,26 @@ export default function View() {
   const [selectedBatchId, setSelectedBatchId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [page, setPage] = useState(1);
   const pageSize = 5;
+  const reloadData = useCallback(() => setReloadKey((key) => key + 1), []);
 
   useEffect(() => {
     async function load() {
       try {
         setLoading(true);
         const [t, c] = await Promise.all([fetchTasks(), fetchCheeseBatches()]);
-        setTasks(t); setCheeseBatches(c);
-      } catch (e) { setError(e instanceof Error ? e.message : 'Ошибка загрузки'); }
-      finally { setLoading(false); }
+        setTasks(t);
+        setCheeseBatches(c);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : 'Ошибка загрузки');
+      } finally {
+        setLoading(false);
+      }
     }
     load();
-  }, []);
+  }, [reloadKey]);
 
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -62,35 +76,81 @@ export default function View() {
   const supplier = milkBatch?.supplier;
 
   return (
-    <div style={{ width: '100%' }}>
-      {acceptBatchOpen && <AddMilkBatchForm onClose={() => setAcceptBatchOpen(false)} />}
-      {newCookOpen && <AddCheeseBatchForm onClose={() => setNewCookOpen(false)} />}
-      <main className="dashboard-view__wrapper">
-        <header className="dashboard-view__header">
+    <>
+      {acceptBatchOpen && (
+        <AddMilkBatchForm
+          onClose={() => setAcceptBatchOpen(false)}
+          onSuccess={reloadData}
+        />
+      )}
+      {newCookOpen && (
+        <AddCheeseBatchForm
+          onClose={() => setNewCookOpen(false)}
+          onSuccess={reloadData}
+        />
+      )}
+      <main className="dashboard-page dashboard-view__wrapper">
+        <header className="dashboard-page__header dashboard-view__header">
           <div>
-            <p className="dashboard-view__date">{today || '\u00a0'}</p>
-            <h1 className="dashboard-view__title">Сегодня в камерах</h1>
+            <p className="dashboard-page__eyebrow dashboard-view__date">{today || '\u00a0'}</p>
+            <h1 className="dashboard-page__title dashboard-view__title">Сегодня в камерах</h1>
           </div>
-          <div className="dashboard-view__actions">
-            <button onClick={() => setAcceptBatchOpen(true)} className="dashboard-view__accept-batch" type="button">Принять молоко</button>
-            <button onClick={() => setNewCookOpen(true)} className="dashboard-view__new-cook" type="button">Новая варка</button>
+          <div className="dashboard-page__actions dashboard-view__actions">
+            <button
+              onClick={() => setAcceptBatchOpen(true)}
+              className="dashboard-page__button dashboard-page__button--secondary dashboard-view__accept-batch"
+              type="button"
+            >
+              Принять молоко
+            </button>
+            <button
+              onClick={() => setNewCookOpen(true)}
+              className="dashboard-page__button dashboard-page__button--primary dashboard-view__new-cook"
+              type="button"
+            >
+              Новая варка
+            </button>
           </div>
         </header>
         <section className="dashboard-view__statistics" aria-label="Сводка за сегодня">
-          <article className="dashboard-view__statistic-card"><p className="dashboard-view__statistic-key">Задач на сегодня</p><p className="dashboard-view__statistic-value">{todayTasks.length}</p></article>
-          <article className="dashboard-view__statistic-card"><p className="dashboard-view__statistic-key">Выполнено</p><p className="dashboard-view__statistic-value dashboard-view__statistic-value--complete">{completedToday}</p></article>
-          <article className="dashboard-view__statistic-card"><p className="dashboard-view__statistic-key">Просрочено</p><p className="dashboard-view__statistic-value dashboard-view__statistic-value--overdue">{overdueTasks}</p></article>
-          <article className="dashboard-view__statistic-card"><p className="dashboard-view__statistic-key">Партий в камерах</p><p className="dashboard-view__statistic-value">{cheeseBatches.length}</p></article>
+          <article className="dashboard-page__card dashboard-view__statistic-card">
+            <p className="dashboard-view__statistic-key">Задач на сегодня</p>
+            <p className="dashboard-view__statistic-value">{todayTasks.length}</p>
+          </article>
+          <article className="dashboard-page__card dashboard-view__statistic-card">
+            <p className="dashboard-view__statistic-key">Выполнено</p>
+            <p className="dashboard-view__statistic-value dashboard-view__statistic-value--complete">
+              {completedToday}
+            </p>
+          </article>
+          <article className="dashboard-page__card dashboard-view__statistic-card">
+            <p className="dashboard-view__statistic-key">Просрочено</p>
+            <p className="dashboard-view__statistic-value dashboard-view__statistic-value--overdue">
+              {overdueTasks}
+            </p>
+          </article>
+          <article className="dashboard-page__card dashboard-view__statistic-card">
+            <p className="dashboard-view__statistic-key">Партий в камерах</p>
+            <p className="dashboard-view__statistic-value">{cheeseBatches.length}</p>
+          </article>
         </section>
         <section className="dashboard-view__content">
-          <div className="dashboard-view__tasks-card">
+          <div className="dashboard-page__card dashboard-view__tasks-card">
             <h2 className="dashboard-view__section-title">Задачи по стеллажам</h2>
             <p className="dashboard-view__selection-hint">Нажмите на задачу, чтобы открыть паспорт сыра.</p>
             {loading ? <p>Загрузка...</p> : error ? <p className="form-message">{error}</p> : (
               <>
                 <div className="dashboard-view__table-scroll">
                   <table className="dashboard-view__tasks-table">
-                    <thead><tr><th>Сыр</th><th>Место</th><th>Операция</th><th>Исполнитель</th><th>Статус</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Сыр</th>
+                        <th>Место</th>
+                        <th>Операция</th>
+                        <th>Исполнитель</th>
+                        <th>Статус</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {!todayTasks.length && (
                         <tr>
@@ -121,26 +181,34 @@ export default function View() {
                               }
                             }}
                           >
-                            <td className="dashboard-view__batch-number">{cheeseTypeName}<br /> Партия {batchNumber}</td>
+                            <td className="dashboard-view__batch-number">
+                              {cheeseTypeName}
+                              <br />
+                              Партия {batchNumber}
+                            </td>
                             <td>{location}</td>
                             <td>{operation}</td>
                             <td>{assignee}</td>
-                            <td><span className={`dashboard-view__status dashboard-view__status--${statusType(task.status)}`}>{statusLabel(task.status)}</span></td>
+                            <td>
+                              <span className={`dashboard-view__status dashboard-view__status--${statusType(task.status)}`}>
+                                {statusLabel(task.status)}
+                              </span>
+                            </td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </table>
                 </div>
-                <div className="dashboard-view__pagination" style={{ display: 'flex', gap: '8px', marginTop: '12px', alignItems: 'center' }}>
-                  <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="form-button form-button--secondary" style={{ padding: '4px 10px', fontSize: '13px' }}>Назад</button>
-                  <span style={{ fontSize: '13px', color: 'rgb(74, 90, 80)' }}>Страница {page} из {totalPages}</span>
-                  <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages} className="form-button form-button--primary" style={{ padding: '4px 10px', fontSize: '13px' }}>Вперёд</button>
+                <div className="dashboard-page__pagination dashboard-view__pagination">
+                  <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} className="dashboard-page__button dashboard-page__button--secondary">Назад</button>
+                  <span>Страница {page} из {totalPages}</span>
+                  <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages} className="dashboard-page__button dashboard-page__button--primary">Вперёд</button>
                 </div>
               </>
             )}
           </div>
-          <aside className="dashboard-view__passport-card">
+          <aside className="dashboard-page__card dashboard-view__passport-card">
             <p className="dashboard-view__passport-label">Паспорт сыра</p>
             {selectedBatch ? (
               <>
@@ -155,7 +223,10 @@ export default function View() {
                 </p>
                 <ul className="dashboard-view__timeline">
                   {tasks.filter((task) => task.cheeseBatch?.id === selectedBatch.id).map((t) => (
-                    <li key={t.id} className={`dashboard-view__timeline-item dashboard-view__timeline-item--${t.status === 'COMPLETED' ? 'complete' : t.status === 'PENDING' ? 'current' : 'planned'}`}>
+                    <li
+                      key={t.id}
+                      className={`dashboard-view__timeline-item dashboard-view__timeline-item--${t.status === 'COMPLETED' ? 'complete' : t.status === 'PENDING' ? 'current' : 'planned'}`}
+                    >
                       {t.affinageRule?.actionName || '—'} — {t.status === 'COMPLETED' ? 'выполнено' : t.status === 'PENDING' ? 'ожидается' : 'запланировано'}
                     </li>
                   ))}
@@ -170,6 +241,6 @@ export default function View() {
           </aside>
         </section>
       </main>
-    </div>
+    </>
   );
 }

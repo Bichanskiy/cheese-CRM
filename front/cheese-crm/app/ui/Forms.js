@@ -10,7 +10,7 @@ import {
 } from "@/actions/actions";
 import { SearchSelect } from "@/app/ui/SearchSelect";
 
-export function AddMilkBatchForm({ onClose }) {
+export function AddMilkBatchForm({ onClose, onSuccess }) {
     const [suppliers, setSuppliers] = useState(null);
     const [supplierError, setSupplierError] = useState("");
     const [selectedSupplierId, setSelectedSupplierId] = useState("");
@@ -18,6 +18,10 @@ export function AddMilkBatchForm({ onClose }) {
         message: "",
         success: false
     });
+
+    useEffect(() => {
+        if (state.success) onSuccess?.();
+    }, [state, onSuccess]);
 
     useEffect(() => {
         getSuppliersAction()
@@ -96,7 +100,7 @@ export function AddMilkBatchForm({ onClose }) {
     );
 }
 
-export function AddCheeseBatchForm({ onClose }) {
+export function AddCheeseBatchForm({ onClose, onSuccess }) {
     const [options, setOptions] = useState(null);
     const [loadError, setLoadError] = useState("");
     const [selectedMilkBatchId, setSelectedMilkBatchId] = useState("");
@@ -105,6 +109,10 @@ export function AddCheeseBatchForm({ onClose }) {
         message: "",
         success: false
     });
+
+    useEffect(() => {
+        if (state.success) onSuccess?.();
+    }, [state, onSuccess]);
 
     useEffect(() => {
         getCheeseBatchOptionsAction()

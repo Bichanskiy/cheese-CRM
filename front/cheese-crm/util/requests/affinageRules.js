@@ -1,11 +1,11 @@
-import { affinageRuleResponseSchema } from "@/util/schemas/response-schemas";
+import { affinageRulesResponseSchema } from "@/util/schemas/response-schemas";
 import { affinageRuleRequestSchema } from "../schemas/request-schemas";
 import { apiUrl } from "@/util/requests/api";
 
 export async function fetchAffinageRules() {
     const res = await fetch(apiUrl("affinage"))
     if (!res.ok) throw new Error("Error occured during affinage rules fetching");
-    return affinageRuleResponseSchema.parse(await res.json())
+    return affinageRulesResponseSchema.parse(await res.json())
 }
 
 export async function addAffinageRule(input) {
