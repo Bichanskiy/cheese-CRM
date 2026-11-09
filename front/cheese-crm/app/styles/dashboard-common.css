@@ -1,0 +1,140 @@
+.dashboard-page {
+  box-sizing: border-box;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background-color: rgb(243, 245, 240);
+}
+
+.dashboard-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dashboard-page__eyebrow {
+  margin: 0 0 3px;
+  color: rgb(74, 90, 80);
+  font-size: 13px;
+}
+
+.dashboard-page__title {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 29px;
+  line-height: 1.15;
+}
+
+.dashboard-page__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dashboard-page__card {
+  min-width: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-page__button {
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgb(31, 61, 46);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-page__button--primary {
+  background: rgb(31, 61, 46);
+  color: #fff;
+}
+
+.dashboard-page__button--secondary {
+  background: #fff;
+  color: rgb(31, 61, 46);
+}
+
+.dashboard-page__button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.dashboard-page__button:focus-visible,
+.dashboard-page__control:focus-visible {
+  outline: 3px solid rgb(242, 193, 78);
+  outline-offset: 2px;
+}
+
+.dashboard-page__filter {
+  display: grid;
+  gap: 6px;
+  color: rgb(48, 57, 51);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard-page__control {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgb(178, 191, 179);
+  border-radius: 7px;
+  background: #fff;
+  color: rgb(27, 38, 32);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dashboard-page__pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: rgb(74, 90, 80);
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-page {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    min-height: auto;
+    padding: 22px 18px;
+  }
+
+  .dashboard-page__header {
+    align-items: flex-start;
+  }
+
+  .dashboard-page__title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 440px) {
+  .dashboard-page {
+    padding: 18px 12px;
+  }
+
+  .dashboard-page__actions {
+    width: 100%;
+  }
+
+  .dashboard-page__actions button {
+    flex: 1;
+    padding: 0 10px;
+  }
+}

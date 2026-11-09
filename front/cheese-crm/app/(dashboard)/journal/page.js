@@ -3,6 +3,7 @@
 import { fetchMilkBatches } from "@/util/requests/milkBatches";
 import { fetchSuppliers } from "@/util/requests/suppliers";
 import { useState, useEffect, useCallback } from "react";
+import '../../styles/dashboard-common.css';
 import '../../styles/dashboard-journal.css';
 import { AddMilkBatchForm } from "@/app/ui/Forms";
 
@@ -53,28 +54,29 @@ export default function Journal() {
 
   
   return (
-    <div style={{ width: '100%' }}>
+    <>
       {acceptBatchOpen && (
         <AddMilkBatchForm
           onClose={() => setAcceptBatchOpen(false)}
           onSuccess={reloadBatches}
         />
       )}
-      <main className="dashboard-journal__wrapper">
-        <header className="dashboard-journal__header">
+      <main className="dashboard-page dashboard-journal__wrapper">
+        <header className="dashboard-page__header dashboard-journal__header">
           <div>
-            <p className="dashboard-journal__header-hint">Приёмка сырья</p>
-            <h1 className="dashboard-journal__title">Журнал сырья</h1>
+            <p className="dashboard-page__eyebrow dashboard-journal__header-hint">Приёмка сырья</p>
+            <h1 className="dashboard-page__title dashboard-journal__title">Журнал сырья</h1>
           </div>
-          <div className="dashboard-journal__actions">
-            <button onClick={() => setAcceptBatchOpen(true)} className="dashboard-journal__accept-batch" type="button">Принять молоко</button>
+          <div className="dashboard-page__actions dashboard-journal__actions">
+            <button onClick={() => setAcceptBatchOpen(true)} className="dashboard-page__button dashboard-page__button--secondary dashboard-journal__accept-batch" type="button">Принять молоко</button>
           </div>
         </header>
-        <section className="dashboard-journal__content-card">
+        <section className="dashboard-page__card dashboard-journal__content-card">
           <div className="dashboard-journal__filters">
-            <label className="dashboard-journal__filter">
+            <label className="dashboard-page__filter dashboard-journal__filter">
               <span>Дата приёмки с</span>
               <input
+                className="dashboard-page__control"
                 type="date"
                 value={filterDateFrom}
                 onChange={(event) => {
@@ -83,9 +85,10 @@ export default function Journal() {
                 }}
               />
             </label>
-            <label className="dashboard-journal__filter">
+            <label className="dashboard-page__filter dashboard-journal__filter">
               <span>Дата приёмки по</span>
               <input
+                className="dashboard-page__control"
                 type="date"
                 value={filterDateTo}
                 onChange={(event) => {
@@ -94,9 +97,10 @@ export default function Journal() {
                 }}
               />
             </label>
-            <label className="dashboard-journal__filter">
+            <label className="dashboard-page__filter dashboard-journal__filter">
               <span>Поставщик</span>
               <select
+                className="dashboard-page__control"
                 value={filterSupplierId}
                 onChange={(event) => {
                   setFilterSupplierId(event.target.value);
@@ -157,17 +161,17 @@ export default function Journal() {
               </tbody>
             </table>
           </div>
-          <div className="dashboard-journal__pagination">
-            <button onClick={() => setPage((prev) => Math.max(prev - 1, 1))} disabled={page === 1} type="button">
+          <div className="dashboard-page__pagination dashboard-journal__pagination">
+            <button className="dashboard-page__button dashboard-page__button--secondary" onClick={() => setPage((prev) => Math.max(prev - 1, 1))} disabled={page === 1} type="button">
               Назад
             </button>
             <span>Страница {page} из {totalPages}</span>
-            <button onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))} disabled={page === totalPages} type="button">
+            <button className="dashboard-page__button dashboard-page__button--primary" onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))} disabled={page === totalPages} type="button">
               Вперёд
             </button>
           </div>
         </section>
       </main>
-    </div>
+    </>
   );
 }
