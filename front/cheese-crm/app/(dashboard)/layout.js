@@ -4,7 +4,7 @@ import "../styles/dashboard.css"
 export default function DashboardLayout({children}) {
     return(
         <div className="dashboard-wrapper">
-            <Menu></Menu>
+            <Menu role="manager"></Menu>
             {children}
         </div>
     )
