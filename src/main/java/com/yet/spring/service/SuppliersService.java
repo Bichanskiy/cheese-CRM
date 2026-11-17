@@ -4,7 +4,9 @@ import com.yet.spring.entity.Suppliers;
 import com.yet.spring.repository.SuppliersRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -31,5 +33,20 @@ public class SuppliersService {
     @Transactional
     public Suppliers getSupplierById(Long id) {
         return suppliersRepository.getSupplierById(id);
+    }
+
+    @Transactional
+    public Suppliers updateSupplier(Long id, String name) {
+        if (name == null || name.isBlank() || name.strip().length() > 255) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Укажи название от 1 до 255 символов");
+        }
+
+        Suppliers supplier = suppliersRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Поставщик не найден"));
+
+        supplier.setName(name.strip());
+        return supplier;
     }
 }

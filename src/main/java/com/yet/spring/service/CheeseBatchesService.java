@@ -4,14 +4,13 @@ import com.yet.spring.DTO.CheeseBatchesRequest;
 import com.yet.spring.entity.CheeseBatches;
 import com.yet.spring.entity.CheeseTypes;
 import com.yet.spring.entity.MilkBatches;
-import com.yet.spring.repository.AffinageRulesRepository;
-import com.yet.spring.repository.CheeseBatchesRepository;
-import com.yet.spring.repository.CheeseTypesRepository;
-import com.yet.spring.repository.MilkBatchesRepository;
+import com.yet.spring.repository.*;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -26,6 +25,9 @@ public class CheeseBatchesService {
 
     @Autowired
     private CheeseTypesRepository cheeseTypesRepository;
+
+    @Autowired
+    private TaskLogRepository taskLogRepository;
 
     @Autowired
     private TaskLogService taskLogService;
@@ -55,5 +57,38 @@ public class CheeseBatchesService {
 
         CheeseBatches savedCheese = cheeseBatchesRepository.save(cheese);
         taskLogService.addTaskAfterCheeseCreating(savedCheese);
+    }
+
+    @Transactional
+    public void updateCheeseBatch(Long id, BigDecimal weight, String location) {
+        CheeseBatches batch = findCheeseBatch(id);
+
+        if (weight == null || weight.signum() <= 0
+                || location == null || location.isBlank()
+                || location.strip().length() > 255) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Укажи положительный вес и место хранения до 255 символов");
+        }
+
+        batch.setWeight(weight);
+        batch.setLocation(location.strip());
+    }
+
+    @Transactional
+    public void deleteCheeseBatch(Long id) {
+        CheeseBatches batch = findCheeseBatch(id);
+
+        if (taskLogRepository.existsByCheeseBatch_Id(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "У партии есть задачи аффинажа. Удаление недоступно");
+        }
+
+        cheeseBatchesRepository.delete(batch);
+    }
+
+    private CheeseBatches findCheeseBatch(Long id) {
+        return cheeseBatchesRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Партия сыра не найдена"));
     }
 }
