@@ -5,8 +5,8 @@
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: rgb(243, 245, 240);
-  color: rgb(27, 38, 32);
+  background: var(--background);
+  color: var(--ink);
 }
 
 .employee-page__hero {
@@ -29,7 +29,7 @@
 
 .employee-page__title {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--font-heading), Georgia, serif;
   font-size: 29px;
   line-height: 1.15;
 }
@@ -348,7 +348,7 @@
 
 @media (max-width: 760px) {
   .employee-page {
-    min-height: calc(100dvh - 84px);
+    min-height: 0;
   }
 
   .employee-page__hero {
@@ -375,16 +375,16 @@
 
 @media (max-width: 440px) {
   .employee-page__hero {
-    padding: 18px 15px 0;
+    padding: 18px 12px 0;
   }
 
   .employee-page__content {
-    padding: 20px 15px 24px;
+    padding: 20px 12px 24px;
   }
 
   .employee-page__report-bar {
-    padding-right: 15px;
-    padding-left: 15px;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 
   .employee-page__group-heading h2 {

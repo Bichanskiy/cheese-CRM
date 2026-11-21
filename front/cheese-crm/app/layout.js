@@ -1,27 +1,31 @@
-import { Manrope, Sans } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
-  weight: ['400', '700'],
-  style: 'normal',
-  display: 'swap',
+  weight: ["400", "500", "600", "700"],
+  style: "normal",
+  display: "swap",
+  variable: "--font-body",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin", "cyrillic"],
+  weight: ["600", "700"],
+  style: "normal",
+  display: "swap",
+  variable: "--font-heading",
 });
 
 export const metadata = {
   title: "Сыроварня",
-  description: "Варим сыр и т.д.",
+  description: "Учёт сырья, партий сыра и задач аффинажа",
 };
 
 export default function RootLayout({ children }) {
-  
   return (
-    <html lang="en" style={{backgroundColor: "#ededed"}}>
-      <body className={manrope.className}>
-        {children}
-      </body>
+    <html lang="ru" className={`${manrope.variable} ${fraunces.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

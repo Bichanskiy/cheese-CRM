@@ -79,14 +79,19 @@
 }
 
 .dashboard-tasks__reset {
-  min-height: 40px;
-  padding: 0 9px;
-  border: 0;
-  background: transparent;
-  color: rgb(31, 61, 46);
-  font: inherit;
-  font-size: 12px;
+  min-height: var(--control-height);
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.dashboard-tasks__reset:hover {
+  background: var(--background);
 }
 
 .dashboard-tasks__list-card {
@@ -102,8 +107,8 @@
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  color: rgb(57, 67, 60);
-  font-size: 12px;
+  color: var(--ink-heading);
+  font-size: 13px;
   line-height: 1.4;
   text-align: left;
 }
@@ -187,32 +192,6 @@
   overflow-wrap: anywhere;
 }
 
-.dashboard-tasks__status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: rgb(255, 237, 230);
-  color: rgb(151, 54, 29);
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.dashboard-tasks__status-pending {
-  background: rgb(255, 237, 185);
-  color: rgb(105, 80, 20);
-}
-
-.dashboard-tasks__status-in_progress {
-  background: rgb(230, 239, 248);
-  color: rgb(37, 83, 125);
-}
-
-.dashboard-tasks__status-completed {
-  background: rgb(226, 241, 229);
-  color: rgb(38, 103, 53);
-}
-
 .dashboard-tasks__action {
   text-align: center;
 }
@@ -266,7 +245,7 @@
 
 .dashboard-tasks__create-card h2 {
   margin: 0 0 15px;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--font-heading), Georgia, serif;
   font-size: 21px;
 }
 
@@ -399,18 +378,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dashboard-tasks__create-card {
-    grid-row: 1;
-  }
-
   .dashboard-tasks__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
 
   .dashboard-tasks__tab {
-    flex: 1;
     justify-content: center;
-    padding: 0 8px;
+    min-height: 42px;
+    padding: 6px 8px;
+    text-align: center;
   }
 
   .dashboard-tasks__filters-card {
@@ -464,10 +442,8 @@
   }
 
   .dashboard-tasks__row .dashboard-tasks__action {
-    display: grid;
+    display: block;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
     text-align: initial;
   }
 

@@ -17,14 +17,14 @@ export default function Journal() {
   const [filterDateFrom, setFilterDateFrom] = useState("");
   const [filterDateTo, setFilterDateTo] = useState("");
   const [filterSupplierId, setFilterSupplierId] = useState("");
-  const pageSize = 10; // Number of batches to display per page
+  const pageSize = 10;
   const reloadBatches = useCallback(() => setReloadKey((key) => key + 1), []);
 
   useEffect(() => {
     async function load() {
       try {
         const batches = await fetchMilkBatches();
-        setMilkBatches(batches.sort((a, b) => new Date(b.receivedAt) - new Date(a.receivedAt)));
+        setMilkBatches(batches.sort((a, b) => new Date(b.acceptanceDate) - new Date(a.acceptanceDate)));
         const suppliers = await fetchSuppliers();
         setSuppliers(suppliers);
       } catch (e) {
@@ -122,8 +122,8 @@ export default function Journal() {
           <p className="dashboard-journal__result-count">
             Найдено партий: {filteredBatches.length}
           </p>
-          <div className="dashboard-journal__table-scroll">
-            <table className="dashboard-journal__table">
+          <div className="dashboard-page__table-scroll dashboard-journal__table-scroll">
+            <table className="dashboard-page__table dashboard-journal__table">
               <thead>
                 <tr>
                   <th>ID партии</th>
@@ -139,7 +139,7 @@ export default function Journal() {
               <tbody>
                 {!paginatedBatches.length && (
                   <tr>
-                    <td className="dashboard-journal__empty" colSpan={8}>По выбранным условиям партии не найдены.</td>
+                    <td className="dashboard-page__table-empty dashboard-journal__empty" colSpan={8}>По выбранным условиям партии не найдены.</td>
                   </tr>
                 )}
                 {paginatedBatches.map((batch) => {

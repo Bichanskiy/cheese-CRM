@@ -138,10 +138,10 @@ export default function View() {
           <div className="dashboard-page__card dashboard-view__tasks-card">
             <h2 className="dashboard-view__section-title">Задачи по стеллажам</h2>
             <p className="dashboard-view__selection-hint">Нажмите на задачу, чтобы открыть паспорт сыра.</p>
-            {loading ? <p>Загрузка...</p> : error ? <p className="form-message">{error}</p> : (
+            {loading ? <p className="dashboard-page__state">Загружаем задачи…</p> : error ? <p className="dashboard-page__state dashboard-page__state--error" role="alert">{error}</p> : (
               <>
-                <div className="dashboard-view__table-scroll">
-                  <table className="dashboard-view__tasks-table">
+                <div className="dashboard-page__table-scroll dashboard-view__table-scroll">
+                  <table className="dashboard-page__table dashboard-view__tasks-table">
                     <thead>
                       <tr>
                         <th>Сыр</th>
@@ -154,7 +154,7 @@ export default function View() {
                     <tbody>
                       {!todayTasks.length && (
                         <tr>
-                          <td colSpan={5}>На сегодня задач нет.</td>
+                          <td className="dashboard-page__table-empty" colSpan={5}>На сегодня задач нет.</td>
                         </tr>
                       )}
                       {paginatedTasks.map((task) => {
@@ -190,7 +190,7 @@ export default function View() {
                             <td>{operation}</td>
                             <td>{assignee}</td>
                             <td>
-                              <span className={`dashboard-view__status dashboard-view__status--${statusType(task.status)}`}>
+                              <span className={`dashboard-page__status dashboard-page__status--${statusType(task.status)}`}>
                                 {statusLabel(task.status)}
                               </span>
                             </td>

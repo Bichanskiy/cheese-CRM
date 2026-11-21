@@ -20,8 +20,11 @@ export function AddMilkBatchForm({ onClose, onSuccess }) {
     });
 
     useEffect(() => {
-        if (state.success) onSuccess?.();
-    }, [state, onSuccess]);
+        if (state.success) {
+            onSuccess?.();
+            onClose();
+        }
+    }, [state.success, onSuccess, onClose]);
 
     useEffect(() => {
         getSuppliersAction()
@@ -111,8 +114,11 @@ export function AddCheeseBatchForm({ onClose, onSuccess }) {
     });
 
     useEffect(() => {
-        if (state.success) onSuccess?.();
-    }, [state, onSuccess]);
+        if (state.success) {
+            onSuccess?.();
+            onClose();
+        }
+    }, [state.success, onSuccess, onClose]);
 
     useEffect(() => {
         getCheeseBatchOptionsAction()

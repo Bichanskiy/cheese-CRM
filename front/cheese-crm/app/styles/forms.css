@@ -14,8 +14,10 @@
   max-height: 100%;
   overflow: auto;
   padding: 24px;
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .form-bg h2 {
@@ -43,12 +45,20 @@
 .form-field input,
 .form-field select {
   width: 100%;
-  min-height: 42px;
+  min-height: var(--control-height);
   padding: 8px 10px;
-  border: 1px solid rgb(190 200 191);
-  border-radius: 7px;
-  background: #fff;
-  font: inherit;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .form-message {
@@ -76,14 +86,14 @@
 }
 
 .form-button {
-  min-height: 42px;
+  min-height: var(--control-height);
   padding: 0 14px;
-  border: 1px solid rgb(31 61 46);
-  border-radius: 7px;
-  font: inherit;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-control);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 140ms ease, opacity 140ms ease;
 }
 
 .form-button:disabled {
@@ -92,13 +102,21 @@
 }
 
 .form-button--secondary {
-  background: #fff;
-  color: rgb(31 61 46);
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.form-button--secondary:hover:not(:disabled) {
+  background: var(--background);
 }
 
 .form-button--primary {
-  background: rgb(31 61 46);
-  color: #fff;
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.form-button--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
 }
 
 @media (max-width: 520px) {

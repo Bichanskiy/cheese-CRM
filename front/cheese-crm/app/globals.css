@@ -1,17 +1,35 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ededed;
-    --foreground: #0a0a0a;
-  }
+  color-scheme: light;
+  --background: rgb(243, 245, 240);
+  --foreground: rgb(27, 38, 32);
+  --surface: rgb(255, 255, 255);
+  --surface-muted: rgb(248, 250, 247);
+  --ink: rgb(27, 38, 32);
+  --ink-heading: rgb(48, 57, 51);
+  --ink-muted: rgb(74, 90, 80);
+  --ink-subtle: rgb(100, 111, 103);
+  --primary: rgb(31, 61, 46);
+  --primary-hover: rgb(41, 78, 57);
+  --border: rgb(226, 231, 225);
+  --control-border: rgb(178, 191, 179);
+  --focus: rgb(242, 193, 78);
+  --success: rgb(31, 107, 63);
+  --success-bg: rgb(222, 240, 227);
+  --warning: rgb(116, 77, 0);
+  --warning-bg: rgb(255, 235, 185);
+  --danger: rgb(163, 58, 18);
+  --danger-bg: rgb(250, 222, 211);
+  --info: rgb(37, 83, 125);
+  --info-bg: rgb(230, 239, 248);
+  --radius-control: 7px;
+  --radius-card: 12px;
+  --control-height: 40px;
+  --shadow-card: 0 2px 8px rgb(34 50 39 / 4%);
 }
 
 html {
   height: 100%;
+  background: var(--background);
 }
 
 html,
@@ -22,10 +40,11 @@ body {
 }
 
 body {
-  height: 100%;
   display: flex;
   flex-direction: column;
   background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -36,13 +55,14 @@ body {
   margin: 0;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 a {
   color: inherit;
   text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: light;
-  }
 }

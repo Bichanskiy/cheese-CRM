@@ -473,7 +473,7 @@ export default function Tasks() {
                               </td>
                               <td className="dashboard-tasks__status-cell">
                                 <span className="dashboard-tasks__mobile-label">Статус</span>
-                                <span className={`dashboard-tasks__status dashboard-tasks__status-${status.className}`}>
+                                <span className={`dashboard-page__status dashboard-page__status--${status.className}`}>
                                   {status.label}
                                 </span>
                               </td>

@@ -1,0 +1,111 @@
+.dashboard-batch__accept-batch {
+  z-index: 10;
+}
+
+.dashboard-batch__content-card {
+  padding: 20px;
+}
+
+.dashboard-batch__filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dashboard-batch__filter {
+  min-width: 190px;
+}
+
+.dashboard-batch__filter input,
+.dashboard-batch__filter select {
+  width: 100%;
+}
+
+.dashboard-batch__clear-filters {
+  min-height: var(--control-height);
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-batch__clear-filters:hover {
+  background: var(--background);
+}
+
+.dashboard-batch__clear-filters:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.dashboard-batch__result-count {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.dashboard-batch__table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.dashboard-batch__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  color: var(--ink-heading);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.dashboard-batch__table th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-batch__table td {
+  padding: 12px 8px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dashboard-batch__table thead + tbody tr:first-child td {
+  border-top: 0;
+}
+
+.dashboard-batch__table .dashboard-batch__empty {
+  padding: 28px 8px;
+  color: var(--ink-muted);
+  text-align: center;
+  white-space: normal;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-batch__content-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .dashboard-batch__content-card {
+    padding: 14px;
+  }
+
+  .dashboard-batch__filter {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -4,12 +4,18 @@
 
 .search-select__input {
   width: 100%;
-  min-height: 42px;
+  min-height: var(--control-height);
   padding: 8px 10px;
-  border: 1px solid rgb(190 200 191);
-  border-radius: 7px;
-  font: inherit;
-  font-size: 15px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.search-select__input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .search-select__options {

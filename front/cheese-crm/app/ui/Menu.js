@@ -78,7 +78,9 @@ export function Menu({ role = 'manager' }) {
         </Link>
       </div>
       <div className="main-menu__sections" id="main-menu-links">
-        {menuSections.map(({ label: sectionLabel, items }) => (
+        {menuSections
+          .filter((section) => section.role === role)
+          .map(({ label: sectionLabel, items }) => (
           <section aria-label={sectionLabel} className="main-menu__section" key={sectionLabel}>
             <p className="main-menu__section-label">{sectionLabel}</p>
             <div className="main-menu__links">
