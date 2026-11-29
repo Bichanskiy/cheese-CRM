@@ -10,8 +10,7 @@
 }
 
 .employee-page__hero {
-  padding: 28px 32px 0;
-  color: rgb(27, 38, 32);
+  padding: 28px var(--space-8) 0;
 }
 
 .employee-page__hero-content,
@@ -21,35 +20,15 @@
   margin: 0 auto;
 }
 
-.employee-page__eyebrow {
-  margin: 0 0 3px;
-  color: rgb(74, 90, 80);
-  font-size: 13px;
-}
-
-.employee-page__title {
-  margin: 0;
-  font-family: var(--font-heading), Georgia, serif;
-  font-size: 29px;
-  line-height: 1.15;
-}
-
-.employee-page__submit:focus-visible,
-.employee-page__state button:focus-visible,
-.employee-page__comment textarea:focus-visible {
-  outline: 3px solid rgb(242, 193, 78);
-  outline-offset: 3px;
-}
-
 .employee-page__content {
   box-sizing: border-box;
   flex: 1 0 auto;
-  padding: 26px 32px 36px;
+  padding: var(--space-5) var(--space-8) var(--space-8);
 }
 
 .employee-page__checklist {
   display: grid;
-  gap: 24px;
+  gap: var(--space-5);
 }
 
 .employee-page__location-group {
@@ -60,56 +39,58 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .employee-page__group-heading p {
-  margin: 0 0 2px;
-  color: rgb(92, 108, 97);
+  margin-bottom: 2px;
+  color: var(--ink-muted);
   font-size: 13px;
 }
 
 .employee-page__group-heading h2 {
+  color: var(--ink-heading);
+  font-family: var(--font-heading), Georgia, serif;
   font-size: 21px;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .employee-page__group-count {
   flex: 0 0 auto;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgb(228, 234, 226);
-  color: rgb(53, 78, 60);
+  background: var(--success-bg);
+  color: var(--success);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .employee-page__task-list {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .employee-page__task-card {
   display: grid;
-  gap: 15px;
-  padding: 20px;
-  border: 1px solid rgb(233, 237, 232);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 3px 14px rgb(34 50 39 / 4%);
-  transition: border-color 140ms ease, background-color 140ms ease;
+  gap: 14px;
+  padding: var(--space-5);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
 }
 
 .employee-page__task-card--checked {
-  border-color: rgb(181, 211, 190);
-  background: rgb(250, 253, 250);
+  border-color: var(--success-border);
+  background: var(--success-surface);
 }
 
 .employee-page__task-main {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -128,7 +109,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  margin: 0;
   opacity: 0;
   cursor: pointer;
 }
@@ -138,24 +118,27 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 2px solid rgb(144, 154, 147);
-  border-radius: 8px;
-  background: #fff;
+  border: 2px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
   color: transparent;
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .employee-page__task-check input:checked + .employee-page__checkmark {
-  border-color: rgb(30, 119, 72);
-  background: rgb(30, 119, 72);
-  color: #fff;
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--primary-foreground);
 }
 
 .employee-page__task-check input:focus-visible + .employee-page__checkmark {
-  outline: 3px solid rgb(242, 193, 78);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -169,21 +152,22 @@
 }
 
 .employee-page__batch {
-  color: rgb(45, 59, 49);
+  color: var(--ink-heading);
   font-size: 19px;
   font-weight: 700;
 }
 
 .employee-page__cheese {
   margin-top: 2px;
-  color: rgb(89, 103, 93);
+  color: var(--ink-muted);
   font-size: 14px;
 }
 
 .employee-page__task-action {
   padding-left: 60px;
-  color: rgb(38, 49, 42);
+  color: var(--ink-heading);
   font-size: 18px;
+  font-weight: 600;
   line-height: 1.45;
 }
 
@@ -191,76 +175,52 @@
   display: grid;
   gap: 7px;
   padding-left: 60px;
-  color: rgb(56, 70, 60);
+  color: var(--ink-heading);
   font-size: 12px;
   font-weight: 700;
 }
 
 .employee-page__optional {
-  color: rgb(125, 137, 128);
+  color: var(--ink-subtle);
   font-weight: 400;
 }
 
 .employee-page__comment textarea {
   width: 100%;
-  min-height: 62px;
-  padding: 11px 13px;
+  min-height: 64px;
+  padding: 10px var(--space-3);
   resize: vertical;
-  border: 1px solid rgb(194, 205, 196);
-  border-radius: 10px;
-  background: #fff;
-  color: rgb(27, 38, 32);
-  font: inherit;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 400;
+  line-height: 1.5;
 }
 
-.employee-page__comment textarea::placeholder {
-  color: rgb(140, 148, 142);
+.employee-page__comment textarea:hover:not(:disabled) {
+  border-color: var(--primary);
 }
 
 .employee-page__comment-hint {
-  color: rgb(125, 137, 128);
+  color: var(--ink-subtle);
   font-size: 11px;
   font-weight: 400;
 }
 
 .employee-page__comment textarea:disabled {
-  background: rgb(247, 249, 246);
+  background: var(--surface-muted);
+  cursor: wait;
 }
 
-.employee-page__state,
-.employee-page__empty-state,
-.employee-page__message {
-  padding: 22px;
-  border-radius: 14px;
-  background: #fff;
-  color: rgb(74, 90, 80);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.employee-page__state--error,
-.employee-page__message--error {
-  border: 1px solid rgb(230, 190, 179);
-  background: rgb(255, 246, 243);
-  color: rgb(132, 49, 31);
-}
-
-.employee-page__state button {
-  min-height: 40px;
-  margin-top: 12px;
-  padding: 0 14px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+.employee-page__state {
+  margin: 0;
+  padding: var(--space-5);
 }
 
 .employee-page__empty-state {
-  padding: 42px 24px;
+  padding: 42px var(--space-6);
   text-align: center;
 }
 
@@ -269,69 +229,46 @@
   width: 48px;
   height: 48px;
   place-items: center;
-  margin: 0 auto 15px;
+  margin: 0 auto 14px;
   border-radius: 50%;
-  background: rgb(226, 241, 229);
-  color: rgb(38, 103, 53);
+  background: var(--success-bg);
+  color: var(--success);
   font-size: 25px;
   font-weight: 700;
 }
 
 .employee-page__empty-state h2 {
-  margin: 0 0 6px;
-  color: rgb(40, 57, 45);
-  font-size: 19px;
+  margin-bottom: 6px;
+  color: var(--ink-heading);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 20px;
 }
 
 .employee-page__empty-state p {
-  color: rgb(100, 111, 103);
-}
-
-.employee-page__message--success {
-  border: 1px solid rgb(190, 215, 193);
-  background: rgb(242, 250, 242);
-  color: rgb(31, 91, 47);
+  color: var(--ink-subtle);
 }
 
 .employee-page__report-bar {
   position: sticky;
   bottom: 0;
   z-index: 5;
-  padding: 16px 32px max(16px, env(safe-area-inset-bottom));
-  border-top: 1px solid rgb(226, 231, 225);
+  padding: var(--space-4) var(--space-8) max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
   background: rgb(255 255 255 / 96%);
   box-shadow: 0 -8px 24px rgb(34 50 39 / 5%);
   backdrop-filter: blur(12px);
 }
 
 .employee-page__progress {
-  margin: 0 0 10px;
-  color: rgb(92, 108, 97);
+  margin-bottom: 10px;
+  color: var(--ink-muted);
   font-size: 14px;
 }
 
 .employee-page__submit {
   width: 100%;
-  min-height: 54px;
-  border: 0;
-  border-radius: 12px;
-  background: rgb(31, 61, 46);
-  color: #fff;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
-}
-
-.employee-page__submit:hover:not(:disabled) {
-  background: rgb(41, 78, 57);
-}
-
-.employee-page__submit:disabled {
-  background: rgb(214, 220, 215);
-  color: rgb(96, 111, 100);
-  cursor: not-allowed;
+  min-height: 52px;
+  font-size: 16px;
 }
 
 .employee-page__visually-hidden {
@@ -356,7 +293,7 @@
   }
 
   .employee-page__content {
-    padding: 22px 18px 28px;
+    padding: var(--space-4) 18px 28px;
   }
 
   .employee-page__report-bar {
@@ -375,16 +312,20 @@
 
 @media (max-width: 440px) {
   .employee-page__hero {
-    padding: 18px 12px 0;
+    padding: 18px var(--space-3) 0;
   }
 
   .employee-page__content {
-    padding: 20px 12px 24px;
+    padding: var(--space-4) var(--space-3) var(--space-6);
   }
 
   .employee-page__report-bar {
-    padding-right: 12px;
-    padding-left: 12px;
+    padding-right: var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  .employee-page__group-heading {
+    align-items: flex-start;
   }
 
   .employee-page__group-heading h2 {
@@ -393,23 +334,25 @@
 
   .employee-page__task-card {
     gap: 13px;
-    padding: 16px;
-    border-radius: 15px;
+    padding: var(--space-4);
   }
 
   .employee-page__task-main {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .employee-page__task-action {
     font-size: 16px;
   }
+
+  .employee-page__empty-state {
+    padding: var(--space-8) var(--space-4);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .employee-page__task-card,
-  .employee-page__checkmark,
-  .employee-page__submit {
+  .employee-page__checkmark {
     transition: none;
   }
 }

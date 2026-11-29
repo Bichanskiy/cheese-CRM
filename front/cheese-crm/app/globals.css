@@ -1,30 +1,70 @@
 :root {
   color-scheme: light;
+
+  /* Base palette */
   --background: rgb(243, 245, 240);
   --foreground: rgb(27, 38, 32);
   --surface: rgb(255, 255, 255);
   --surface-muted: rgb(248, 250, 247);
+  --surface-hover: rgb(243, 245, 240);
   --ink: rgb(27, 38, 32);
   --ink-heading: rgb(48, 57, 51);
   --ink-muted: rgb(74, 90, 80);
   --ink-subtle: rgb(100, 111, 103);
   --primary: rgb(31, 61, 46);
   --primary-hover: rgb(41, 78, 57);
+  --primary-foreground: rgb(255, 255, 255);
+  --accent: rgb(242, 193, 78);
   --border: rgb(226, 231, 225);
+  --border-strong: rgb(214, 222, 214);
   --control-border: rgb(178, 191, 179);
-  --focus: rgb(242, 193, 78);
+
+  /* Semantic colors */
+  --focus: var(--accent);
   --success: rgb(31, 107, 63);
   --success-bg: rgb(222, 240, 227);
+  --success-border: rgb(190, 215, 193);
+  --success-surface: rgb(242, 250, 242);
   --warning: rgb(116, 77, 0);
   --warning-bg: rgb(255, 235, 185);
+  --warning-border: rgb(232, 218, 179);
+  --warning-surface: rgb(255, 250, 235);
   --danger: rgb(163, 58, 18);
   --danger-bg: rgb(250, 222, 211);
+  --danger-border: rgb(230, 190, 179);
+  --danger-surface: rgb(255, 246, 243);
+  --danger-ink: rgb(132, 49, 31);
   --info: rgb(37, 83, 125);
   --info-bg: rgb(230, 239, 248);
-  --radius-control: 7px;
+
+  /* Navigation */
+  --menu-background: var(--primary);
+  --menu-text: rgb(234, 240, 232);
+  --menu-muted: rgb(183, 199, 186);
+  --menu-hover: rgb(255 255 255 / 10%);
+  --menu-active: var(--accent);
+  --menu-active-text: var(--ink);
+
+  /* Shape and elevation */
+  --radius-control: 8px;
   --radius-card: 12px;
   --control-height: 40px;
   --shadow-card: 0 2px 8px rgb(34 50 39 / 4%);
+  --shadow-popover: 0 8px 24px rgb(27 38 32 / 12%);
+  --shadow-dialog: 0 24px 64px rgb(20 30 24 / 20%);
+  --overlay: rgb(20 30 24 / 42%);
+
+  /* Spacing and motion */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --duration-fast: 140ms;
+  --duration-menu: 180ms;
+  --ease-standard: ease;
 }
 
 html {
@@ -45,6 +85,7 @@ body {
   background: var(--background);
   color: var(--ink);
   font-family: var(--font-body), Arial, sans-serif;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -59,10 +100,39 @@ button,
 input,
 select,
 textarea {
+  color: inherit;
   font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border-style: solid;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--warning-bg);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-subtle);
+  opacity: 1;
 }
