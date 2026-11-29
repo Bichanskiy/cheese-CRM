@@ -7,13 +7,18 @@ import { fetchMilkBatches } from "@/util/requests/milkBatches";
 import { fetchCheeseTypes } from "@/util/requests/cheeseTypes";
 import { fetchSuppliers } from "@/util/requests/suppliers";
 
+function actionErrorMessage(error, fallback) {
+    if (error && error.name === "ZodError") return "Проверьте правильность заполнения полей формы.";
+    return error instanceof Error && error.message ? error.message : fallback;
+}
+
 export async function getSuppliersAction() {
     try {
         const suppliers = await fetchSuppliers();
         return suppliers;
     }
     catch (error) {
-        throw new Error(error instanceof Error ? error.message : "Не удалось загрузить поставщиков.");
+        throw new Error(actionErrorMessage(error, "Не удалось загрузить поставщиков."));
     }
 }
 
@@ -27,7 +32,7 @@ export async function getCheeseBatchOptionsAction() {
         return { milkBatches, cheeseTypes };
     }
     catch (error) {
-        throw new Error(error instanceof Error ? error.message : "Не удалось загрузить данные для формы.");
+        throw new Error(actionErrorMessage(error, "Не удалось загрузить данные для формы."));
     }
     
 }
@@ -49,7 +54,7 @@ export async function addCheeseBatchAction(_previousState, formData) {
         return { message: "Варка сохранена.", success: true };
     } catch (error) {
         return {
-            message: error instanceof Error ? error.message : "Не удалось сохранить варку.",
+            message: actionErrorMessage(error, "Не удалось сохранить варку."),
             success: false
         };
     }
@@ -75,7 +80,7 @@ export async function addMilkBatchAction(_previousState, formData) {
         return { message: "Приёмка сохранена.", success: true };
     } catch (error) {
         return {
-            message: error instanceof Error ? error.message : "Не удалось сохранить приёмку.",
+            message: actionErrorMessage(error, "Не удалось сохранить приёмку."),
             success: false
         };
     }

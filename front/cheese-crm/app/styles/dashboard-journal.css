@@ -1,77 +1,8 @@
-.dashboard-journal__accept-batch {
-  z-index: 10;
-}
-
-.dashboard-journal__content-card {
-  padding: 20px;
-}
-
-.dashboard-journal__filters {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.dashboard-journal__filter {
-  min-width: 190px;
-}
-
-.dashboard-journal__filter input,
-.dashboard-journal__filter select {
-  width: 100%;
-}
-
-.dashboard-journal__clear-filters {
-  min-height: var(--control-height);
-  padding: 0 12px;
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.dashboard-journal__clear-filters:hover {
-  background: var(--background);
-}
-
-.dashboard-journal__clear-filters:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.dashboard-journal__result-count {
-  margin: 0 0 8px;
-  color: var(--ink-muted);
-  font-size: 12px;
-}
-
 .dashboard-journal__table {
-  min-width: 760px;
+  min-width: 820px;
 }
 
 .dashboard-journal__table th,
 .dashboard-journal__table td {
   white-space: nowrap;
-}
-
-@media (max-width: 1000px) {
-  .dashboard-journal__content-card {
-    padding: 16px;
-  }
-}
-
-@media (max-width: 440px) {
-  .dashboard-journal__content-card {
-    padding: 14px;
-  }
-
-  .dashboard-journal__filter {
-    width: 100%;
-    min-width: 0;
-  }
 }

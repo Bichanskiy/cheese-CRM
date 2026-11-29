@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { addSupplier, deleteSupplier, fetchSuppliers } from "@/util/requests/suppliers";
+import { PageHeader } from "@/app/ui/PageHeader";
+import { SupplierForm } from "./components/SupplierForm";
+import { SuppliersTable } from "./components/SuppliersTable";
 import '../../styles/dashboard-common.css';
-import '../../styles/dashboard-journal.css';
 
 export default function Suppliers() {
   const [suppliers, setSuppliers] = useState([]);
@@ -82,61 +84,19 @@ export default function Suppliers() {
 
   return (
     <main className="dashboard-page">
-      <header className="dashboard-page__header">
-        <div>
-          <p className="dashboard-page__eyebrow">Справочники</p>
-          <h1 className="dashboard-page__title">Поставщики</h1>
-        </div>
-      </header>
-      <section className="dashboard-page__card dashboard-page__placeholder">
-        <form onSubmit={handleAdd} className="dashboard-journal__filters">
-          <label className="dashboard-page__filter dashboard-journal__filter">
-            <span>Название поставщика</span>
-            <input
-              className="dashboard-page__control"
-              maxLength={255}
-              name="name"
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Например, Ферма «Утреннее молоко»"
-              required
-              value={name}
-            />
-          </label>
-          <button className="dashboard-page__button dashboard-page__button--primary" disabled={actionLoading} type="submit">
-            Добавить
-          </button>
-        </form>
+      <PageHeader eyebrow="Справочники" title="Поставщики" />
+      <section className="dashboard-page__card dashboard-page__panel">
+        <SupplierForm actionLoading={actionLoading} name={name} onNameChange={setName} onSubmit={handleAdd} />
+        <p className="dashboard-page__result-count">Всего поставщиков: {suppliers.length}</p>
         {error && <p className="dashboard-page__state dashboard-page__state--error" role="alert">{error}</p>}
         {notice && <p className="dashboard-page__message dashboard-page__message--success" role="status">{notice}</p>}
         {loading ? (
           <p className="dashboard-page__state">Загружаем поставщиков…</p>
-        ) : suppliers.length ? (
-          <div className="dashboard-page__table-scroll">
-            <table className="dashboard-page__table">
-              <thead><tr><th>ID</th><th>Название</th><th>Действия</th></tr></thead>
-              <tbody>
-                {suppliers.map((supplier) => (
-                  <tr key={supplier.id}>
-                    <td>{supplier.id}</td>
-                    <td><strong>{supplier.name}</strong></td>
-                    <td>
-                      <button
-                        className="dashboard-page__button dashboard-page__button--secondary"
-                        disabled={actionLoading}
-                        onClick={() => handleDelete(supplier)}
-                        type="button"
-                      >
-                        Удалить
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
+        ) : !error && suppliers.length ? (
+          <SuppliersTable actionLoading={actionLoading} onDelete={handleDelete} suppliers={suppliers} />
+        ) : !error ? (
           <p className="dashboard-page__state">Поставщиков пока нет.</p>
-        )}
+        ) : null}
       </section>
     </main>
   );

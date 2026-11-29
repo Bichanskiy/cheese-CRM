@@ -1,54 +1,128 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import '@/app/styles/search-select.css';
 
-export function SearchSelect({ options, value, onChange, placeholder, name }) {
+function optionLabel(option) {
+  return option.name ?? option.label ?? `ID ${option.id}`;
+}
+
+export function SearchSelect({
+  options,
+  value,
+  onChange,
+  placeholder,
+  name,
+  disabled = false,
+  required = false,
+  emptyMessage = 'Ничего не найдено',
+  ariaLabel,
+}) {
+  const listId = useId();
   const [query, setQuery] = useState('');
+  const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const availableOptions = options || [];
-  const selected = availableOptions.find((option) => String(option.id) === String(value));
-  const filteredOptions = availableOptions.filter((option) =>
-    (option.name || option.label || '').toLowerCase().includes(query.trim().toLowerCase())
+  const normalizedValue = value ?? '';
+  const selected = availableOptions.find(
+    (option) => String(option.id) === String(normalizedValue),
   );
+  const normalizedQuery = query.trim().toLocaleLowerCase('ru');
+  const filteredOptions = availableOptions.filter((option) =>
+    optionLabel(option).toLocaleLowerCase('ru').includes(normalizedQuery),
+  );
+
+  function close() {
+    setOpen(false);
+    setEditing(false);
+    setQuery('');
+    setActiveIndex(-1);
+  }
+
+  function selectOption(option) {
+    onChange(String(option.id));
+    close();
+  }
+
+  function handleKeyDown(event) {
+    if (disabled) return;
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setOpen(true);
+      if (!filteredOptions.length) return;
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      setActiveIndex((current) => {
+        if (current === -1) return direction === 1 ? 0 : filteredOptions.length - 1;
+        return (current + direction + filteredOptions.length) % filteredOptions.length;
+      });
+      return;
+    }
+
+    if (event.key === 'Enter' && open && activeIndex >= 0) {
+      event.preventDefault();
+      const option = filteredOptions[activeIndex];
+      if (option) selectOption(option);
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (open) event.stopPropagation();
+      close();
+    }
+  }
 
   return (
     <div
       className="search-select"
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
       <input
+        aria-activedescendant={open && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
+        aria-autocomplete="list"
+        aria-controls={listId}
+        aria-expanded={open}
+        aria-label={ariaLabel}
         className="search-select__input"
-        type="text"
-        value={query || selected?.name || selected?.label || ''}
-        onChange={(e) => {
-          setQuery(e.target.value);
+        disabled={disabled}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setEditing(true);
           setOpen(true);
-          onChange('');
+          setActiveIndex(-1);
+          if (normalizedValue !== '') onChange('');
         }}
         onFocus={() => setOpen(true)}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        required={!!value}
+        required={required}
+        role="combobox"
+        type="text"
+        value={editing ? query : selected ? optionLabel(selected) : ''}
       />
-      <input type="hidden" name={name} value={value ?? ''} />
-      {open && filteredOptions.length > 0 && (
-        <ul className="search-select__options">
-          {filteredOptions.map((o) => (
+      <input type="hidden" name={name} value={normalizedValue} />
+      {open && !disabled && (
+        <ul className="search-select__options" id={listId} role="listbox">
+          {filteredOptions.length ? filteredOptions.map((option, index) => (
             <li
-              className="search-select__option"
-              key={o.id}
+              aria-selected={String(option.id) === String(normalizedValue)}
+              className={`search-select__option${index === activeIndex ? ' search-select__option--active' : ''}`}
+              id={`${listId}-${index}`}
+              key={String(option.id)}
+              onClick={() => selectOption(option)}
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
-                setQuery('');
-                onChange(String(o.id));
-                setOpen(false);
-              }}
+              onMouseEnter={() => setActiveIndex(index)}
+              role="option"
             >
-              {o.name || o.label || `ID ${o.id}`}
+              {optionLabel(option)}
             </li>
-          ))}
+          )) : (
+            <li className="search-select__empty">{emptyMessage}</li>
+          )}
         </ul>
       )}
     </div>

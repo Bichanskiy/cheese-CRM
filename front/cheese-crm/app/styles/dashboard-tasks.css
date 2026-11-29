@@ -1,52 +1,53 @@
 .dashboard-tasks__tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 3px;
-  padding: 4px;
-  border-radius: 9px;
-  background: rgb(226, 231, 223);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--border);
 }
 
 .dashboard-tasks__tab {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: rgb(74, 90, 80);
-  font: inherit;
+  color: var(--ink-muted);
   font-size: 13px;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.dashboard-tasks__tab:hover:not(.dashboard-tasks__tab_active) {
+  background: rgb(255 255 255 / 45%);
+  color: var(--ink-heading);
 }
 
 .dashboard-tasks__tab span {
-  color: rgb(100, 111, 103);
+  color: var(--ink-subtle);
   font-size: 11px;
 }
 
 .dashboard-tasks__tab_active {
-  background: #fff;
-  color: rgb(31, 61, 46);
+  background: var(--surface);
+  color: var(--primary);
   font-weight: 700;
   box-shadow: 0 1px 3px rgb(27 38 32 / 10%);
 }
 
-.dashboard-tasks__tab:focus-visible,
-.dashboard-tasks__filter select:focus-visible,
-.dashboard-tasks__reset:focus-visible,
-.dashboard-tasks__complete:focus-visible,
-.dashboard-tasks__state-error button:focus-visible {
-  outline: 3px solid rgb(242, 193, 78);
-  outline-offset: 2px;
-}
-
 .dashboard-tasks__columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.85fr);
   align-items: start;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .dashboard-tasks__main-column {
@@ -66,7 +67,7 @@
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 16px;
+  padding: var(--space-4);
 }
 
 .dashboard-tasks__filter {
@@ -79,53 +80,57 @@
 }
 
 .dashboard-tasks__reset {
-  min-height: var(--control-height);
-  padding: 0 12px;
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
+  min-height: 40px;
+  padding: 0 9px;
+  border: 0;
+  background: transparent;
+  color: rgb(31, 61, 46);
+  font: inherit;
+  font-size: 12px;
   cursor: pointer;
-}
-
-.dashboard-tasks__reset:hover {
-  background: var(--background);
 }
 
 .dashboard-tasks__list-card {
   overflow: hidden;
-  padding: 14px 16px 8px;
-}
-
-.dashboard-tasks__table-scroll {
-  overflow-x: auto;
+  padding: 8px var(--space-4);
 }
 
 .dashboard-tasks__table {
-  width: 100%;
-  border-collapse: collapse;
   table-layout: fixed;
-  color: var(--ink-heading);
-  font-size: 13px;
-  line-height: 1.4;
-  text-align: left;
 }
 
 .dashboard-tasks__table th,
 .dashboard-tasks__table td {
   padding: 10px 6px;
-  vertical-align: middle;
   overflow-wrap: anywhere;
 }
 
 .dashboard-tasks__table thead th {
-  border-bottom: 1px solid rgb(214, 222, 214);
-  color: rgb(74, 90, 80);
-  font-size: 12px;
-  font-weight: 700;
   text-align: left;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(1) {
+  width: 17%;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(2) {
+  width: 21%;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(3) {
+  width: 18%;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(4) {
+  width: 15%;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(5) {
+  width: 14%;
+}
+
+.dashboard-tasks__table:not(.dashboard-tasks__rules-table) th:nth-child(6) {
+  width: 15%;
 }
 
 .dashboard-tasks__rules-table thead th:first-child,
@@ -149,30 +154,26 @@
 }
 
 .dashboard-tasks__day-heading {
-  padding: 13px 6px 8px !important;
-  border-bottom: 1px solid rgb(226, 231, 225);
-  color: rgb(74, 90, 80);
+  padding: 14px 6px 8px !important;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
   font-size: 12px;
   font-weight: 700;
   text-align: left;
 }
 
 .dashboard-tasks__row td {
-  border-bottom: 1px solid rgb(232, 236, 231);
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .dashboard-tasks__table tbody:last-child .dashboard-tasks__row:last-child td {
   border-bottom: 0;
 }
 
-.dashboard-tasks__batch,
-.dashboard-tasks__executor {
-  vertical-align: middle;
-}
-
 .dashboard-tasks__batch strong {
   display: block;
-  color: rgb(48, 57, 51);
+  color: var(--ink-heading);
   font-size: 12px;
 }
 
@@ -183,13 +184,8 @@
 
 .dashboard-tasks__executor small {
   display: block;
-  color: rgb(100, 111, 103);
+  color: var(--ink-subtle);
   font-size: 10px;
-}
-
-.dashboard-tasks__location,
-.dashboard-tasks__operation {
-  overflow-wrap: anywhere;
 }
 
 .dashboard-tasks__action {
@@ -199,27 +195,11 @@
 .dashboard-tasks__complete {
   min-height: 36px;
   padding: 0 11px;
-  border: 0;
-  border-radius: 7px;
-  background: rgb(31, 61, 46);
-  color: #fff;
-  font: inherit;
   font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.dashboard-tasks__complete:hover:not(:disabled) {
-  filter: brightness(1.12);
-}
-
-.dashboard-tasks__complete:disabled {
-  cursor: default;
-  opacity: 0.6;
 }
 
 .dashboard-tasks__completed-label {
-  color: rgb(74, 90, 80);
+  color: var(--ink-muted);
   font-size: 11px;
 }
 
@@ -227,51 +207,30 @@
   display: none;
 }
 
-.dashboard-tasks__visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .dashboard-tasks__create-card {
-  padding: 20px;
+  padding: var(--space-5);
 }
 
 .dashboard-tasks__create-card h2 {
-  margin: 0 0 15px;
-  font-family: var(--font-heading), Georgia, serif;
-  font-size: 21px;
+  margin-bottom: 14px;
 }
 
 .dashboard-tasks__form-notice {
-  margin: 0 0 16px;
-  padding: 11px 12px;
-  border: 1px solid rgb(232, 218, 179);
-  border-radius: 8px;
-  background: rgb(255, 250, 235);
-  color: rgb(105, 80, 20);
+  margin: 0 0 var(--space-4);
   font-size: 12px;
-  line-height: 1.5;
 }
 
 .dashboard-tasks__form-fields {
   display: grid;
   gap: 13px;
-  margin: 0;
-  padding: 0;
   border: 0;
 }
 
 .dashboard-tasks__form-fields label {
   display: grid;
   gap: 6px;
-  color: rgb(48, 57, 51);
+  min-width: 0;
+  color: var(--ink-heading);
   font-size: 12px;
   font-weight: 700;
 }
@@ -280,89 +239,39 @@
 .dashboard-tasks__form-fields select {
   box-sizing: border-box;
   width: 100%;
-  min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid rgb(178, 191, 179);
-  border-radius: 7px;
-  background: #fff;
-  color: rgb(27, 38, 32);
-  font: inherit;
+  min-height: var(--control-height);
+  padding: 8px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 13px;
 }
 
 .dashboard-tasks__form-fields :disabled {
   cursor: not-allowed;
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .dashboard-tasks__form-hint {
-  margin: -4px 0 0;
-  color: rgb(100, 111, 103);
+  margin-top: -4px;
+  color: var(--ink-subtle);
   font-size: 12px;
+  font-weight: 400;
   line-height: 1.5;
 }
 
 .dashboard-tasks__create-button {
+  width: 100%;
   min-height: 44px;
-  border: 0;
-  border-radius: 8px;
-  background: rgb(31, 61, 46);
-  color: #fff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.dashboard-tasks__state,
-.dashboard-tasks__message {
-  margin: 12px 0;
-  padding: 14px;
-  border-radius: 8px;
-  color: rgb(74, 90, 80);
-  font-size: 13px;
 }
 
 .dashboard-tasks__pagination {
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  padding: 8px 0;
+  padding: var(--space-2) 0;
 }
 
 .dashboard-tasks__pagination-summary {
   margin-right: 0;
-}
-
-.dashboard-tasks__pagination button:disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-
-.dashboard-tasks__message-error,
-.dashboard-tasks__state-error {
-  border: 1px solid rgb(230, 190, 179);
-  background: rgb(255, 246, 243);
-  color: rgb(132, 49, 31);
-}
-
-.dashboard-tasks__message-success {
-  border: 1px solid rgb(190, 215, 193);
-  background: rgb(242, 250, 242);
-  color: rgb(31, 91, 47);
-}
-
-.dashboard-tasks__state-error p {
-  margin: 0 0 10px;
-}
-
-.dashboard-tasks__state-error button {
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgb(132, 49, 31);
-  border-radius: 7px;
-  background: #fff;
-  color: rgb(132, 49, 31);
-  font: inherit;
-  cursor: pointer;
 }
 
 @media (max-width: 1050px) {
@@ -370,7 +279,6 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
     gap: 14px;
   }
-
 }
 
 @media (max-width: 760px) {
@@ -385,9 +293,8 @@
   }
 
   .dashboard-tasks__tab {
-    justify-content: center;
     min-height: 42px;
-    padding: 6px 8px;
+    padding: 6px var(--space-2);
     text-align: center;
   }
 
@@ -411,7 +318,7 @@
   }
 
   .dashboard-tasks__table tbody + tbody {
-    margin-top: 8px;
+    margin-top: var(--space-2);
   }
 
   .dashboard-tasks__day-row {
@@ -425,15 +332,15 @@
 
   .dashboard-tasks__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 10px 12px;
-    padding: 8px 4px;
-    border-bottom: 1px solid rgb(232, 236, 231);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px var(--space-3);
+    padding: var(--space-2) var(--space-1);
+    border-bottom: 1px solid var(--border);
   }
 
   .dashboard-tasks__row td {
     width: auto !important;
-    padding: 4px 0;
+    padding: var(--space-1) 0;
     border: 0;
   }
 
@@ -450,7 +357,7 @@
   .dashboard-tasks__mobile-label {
     display: block;
     margin-bottom: 2px;
-    color: rgb(100, 111, 103);
+    color: var(--ink-subtle);
     font-size: 10px;
   }
 
@@ -460,23 +367,24 @@
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .dashboard-tasks__filters-card {
     grid-template-columns: minmax(0, 1fr);
     padding: 14px;
   }
 
-  .dashboard-tasks__list-card {
-    padding: 12px;
-  }
-
-  .dashboard-tasks__pagination {
-    justify-content: flex-start;
+  .dashboard-tasks__list-card,
+  .dashboard-tasks__create-card {
+    padding: 14px;
   }
 
   .dashboard-tasks__pagination-summary {
     flex-basis: 100%;
-    margin: 0;
-    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-tasks__tab {
+    transition: none;
   }
 }

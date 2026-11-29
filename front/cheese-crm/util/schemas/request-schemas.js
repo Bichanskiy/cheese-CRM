@@ -36,3 +36,12 @@ export const cheeseTypeRequestSchema = z.object({
 export const supplierRequestSchema = z.object({
     name: z.string().trim().min(1, "Please give a supplier")
 })
+
+
+export const taskRequestSchema = z.object({
+    cheeseBatchId: z.number().int().positive("Choose cheese batch"),
+    actionName: z.string().trim().min(1, "Укажите операцию").max(255, "Слишком длинное название операции"),
+    plannedDate: z.iso.date("Choose planned date"),
+    repeatDays: z.number().int("Повторение должно быть целым числом").min(1, "Повторение не может быть меньше 1 дня").max(3650, "Повторение не может быть больше 3650 дней"),
+    executedById: z.number().int().positive("Choose executor").nullish()
+})

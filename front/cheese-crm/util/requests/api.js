@@ -1,3 +1,7 @@
+const NETWORK_ERROR_MESSAGE = "Не удалось подключиться к серверу. Проверьте соединение и попробуйте ещё раз.";
+const INVALID_CONFIG_MESSAGE = "Адрес сервера настроен неправильно. Обратитесь к администратору.";
+const UNEXPECTED_RESPONSE_MESSAGE = "Сервер вернул неожиданные данные. Попробуйте обновить страницу.";
+
 export function apiUrl(path) {
     const serverIP = process.env.NEXT_PUBLIC_SERVER_IP || process.env.SERVER_IP;
     if (!serverIP) throw new Error("SERVER_IP is not configured");
@@ -30,4 +34,32 @@ export function apiUrl(path) {
     url.hash = "";
 
     return url.toString();
+}
+
+export async function apiFetch(path, options = {}) {
+    let url;
+
+    try {
+        url = apiUrl(path);
+    } catch (error) {
+        throw new Error(INVALID_CONFIG_MESSAGE, { cause: error });
+    }
+
+    try {
+        return await fetch(url, options);
+    } catch (error) {
+        throw new Error(NETWORK_ERROR_MESSAGE, { cause: error });
+    }
+}
+
+export async function readApiJson(response, schema) {
+    try {
+        return schema.parse(await response.json());
+    } catch (error) {
+        throw new Error(UNEXPECTED_RESPONSE_MESSAGE, { cause: error });
+    }
+}
+
+export function apiErrorMessage(status) {
+    return `Сервер временно недоступен (ошибка ${status}). Попробуйте ещё раз.`;
 }
