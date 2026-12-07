@@ -29,4 +29,8 @@ public class SuppliersController {
         suppliersService.deleteSuppliersById(id);
     }
 
+    @PutMapping("/{id}")
+    public Suppliers updateSupplier(@PathVariable Long id, @RequestBody Suppliers request) {
+        return suppliersService.updateSupplier(id, request.getName());
+    }
 }

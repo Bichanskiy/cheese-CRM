@@ -63,4 +63,11 @@ public class TaskLogService {
 
         taskLogRepository.save(newTaskLog);
     }
+
+    @Transactional
+    public List<TaskLog> getTodayTasks() {
+        return taskLogRepository
+                .findByStatusAndPlannedDateLessThanEqualOrderByPlannedDateAsc(
+                        TaskStatus.PENDING, LocalDate.now());
+    }
 }
