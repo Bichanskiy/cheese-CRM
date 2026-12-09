@@ -12,6 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     @GetMapping("/me")
     public CurrentUserResponse getCurrentUser(@RequestAttribute("currentUser") Users user) {
-        return new CurrentUserResponse(user.getRole());
+        return new CurrentUserResponse(user.getRole(), user.getLogin(), user.getId());
     }
 }
