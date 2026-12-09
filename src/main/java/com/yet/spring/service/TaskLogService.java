@@ -71,7 +71,7 @@ public class TaskLogService {
     @Transactional
     public List<TaskLog> getTodayTasks() {
         return taskLogRepository
-                .findByStatusAndPlannedDateLessThanEqualOrderByPlannedDateAsc(
+                .findPendingUpToDate(
                         TaskStatus.PENDING, LocalDate.now());
     }
 }
