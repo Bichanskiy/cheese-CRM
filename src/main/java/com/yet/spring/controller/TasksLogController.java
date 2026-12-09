@@ -22,4 +22,9 @@ public class TasksLogController {
     public void completeTask(@PathVariable Long id){
         taskLogService.completeAndAddNewTask(id);
     }
+
+    @GetMapping("/today")
+    public List<TaskLog> getTodayTasks() {
+        return taskLogService.getTodayTasks();
+    }
 }
