@@ -12,9 +12,9 @@ function actionErrorMessage(error, fallback) {
     return error instanceof Error && error.message ? error.message : fallback;
 }
 
-export async function getSuppliersAction() {
+export async function getSuppliersAction(token) {
     try {
-        const suppliers = await fetchSuppliers();
+        const suppliers = await fetchSuppliers(token);
         return suppliers;
     }
     catch (error) {
@@ -22,11 +22,11 @@ export async function getSuppliersAction() {
     }
 }
 
-export async function getCheeseBatchOptionsAction() {
+export async function getCheeseBatchOptionsAction(token) {
     try {
-            const [milkBatches, cheeseTypes] = await Promise.all([
-            fetchMilkBatches(),
-            fetchCheeseTypes()
+        const [milkBatches, cheeseTypes] = await Promise.all([
+            fetchMilkBatches(token),
+            fetchCheeseTypes(token)
         ]);
 
         return { milkBatches, cheeseTypes };
@@ -34,10 +34,9 @@ export async function getCheeseBatchOptionsAction() {
     catch (error) {
         throw new Error(actionErrorMessage(error, "Не удалось загрузить данные для формы."));
     }
-    
 }
 
-export async function addCheeseBatchAction(_previousState, formData) {
+export async function addCheeseBatchAction(token, _previousState, formData) {
     const numberOrUndefined = (name) => {
         const value = formData.get(name);
         return value ? Number(value) : undefined;
@@ -49,8 +48,9 @@ export async function addCheeseBatchAction(_previousState, formData) {
             cheeseTypeId: Number(formData.get("cheeseTypeId")),
             weight: numberOrUndefined("weight"),
             location: formData.get("location")
-        });
+        }, token);
         revalidatePath("/view");
+        revalidatePath("/batch");
         return { message: "Варка сохранена.", success: true };
     } catch (error) {
         return {
@@ -60,7 +60,7 @@ export async function addCheeseBatchAction(_previousState, formData) {
     }
 }
 
-export async function addMilkBatchAction(_previousState, formData) {
+export async function addMilkBatchAction(token, _previousState, formData) {
     const numberOrUndefined = (name) => {
         const value = formData.get(name);
         return value ? Number(value) : undefined;
@@ -74,7 +74,7 @@ export async function addMilkBatchAction(_previousState, formData) {
             fatPercentage: numberOrUndefined("fatPercentage"),
             proteinPercentage: numberOrUndefined("proteinPercentage"),
             acidity: numberOrUndefined("acidity")
-        });
+        }, token);
         revalidatePath("/journal");
         revalidatePath("/view");
         return { message: "Приёмка сохранена.", success: true };

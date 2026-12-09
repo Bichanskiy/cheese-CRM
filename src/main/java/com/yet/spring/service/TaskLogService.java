@@ -9,7 +9,9 @@ import com.yet.spring.repository.TaskLogRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -46,14 +48,16 @@ public class TaskLogService {
     @Transactional
     public void completeAndAddNewTask(Long id) {
         TaskLog task = taskLogRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("TaskLog not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Задача не найдена"));
 
         if (task.getStatus() == TaskStatus.PENDING) {
             task.setStatus(TaskStatus.COMPLETED);
             task.setExecutionTime(LocalDateTime.now());
         }
         else{
-            throw new RuntimeException("status in not pending for task");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Завершить можно только задачу в статусе ожидания");
         }
 
         TaskLog newTaskLog = new TaskLog();
@@ -64,10 +68,11 @@ public class TaskLogService {
         taskLogRepository.save(newTaskLog);
     }
 
-    @Transactional
+    @Transactional()
     public List<TaskLog> getTodayTasks() {
-        return taskLogRepository
-                .findByStatusAndPlannedDateLessThanEqualOrderByPlannedDateAsc(
-                        TaskStatus.PENDING, LocalDate.now());
+        return taskLogRepository.findPendingUpToDate(
+                TaskStatus.PENDING.getDatabaseValue(),
+                LocalDate.now()
+        );
     }
 }

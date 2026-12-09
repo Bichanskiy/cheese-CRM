@@ -1,17 +1,31 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/app/auth";
 import { addTask, completeTask, fetchTasks } from "@/util/requests/tasks";
-import { fetchAffinageRules } from "@/util/requests/affinageRules";
+import { fetchUsers } from "@/util/requests/auth";
+import {
+  deleteAffinageRule,
+  fetchAffinageRules,
+  updateAffinageRule,
+} from "@/util/requests/affinageRules";
 import { fetchCheeseBatches } from "@/util/requests/cheeseBatches";
+import { AUTH_ROLES } from "@/util/auth-roles";
 import { validateTaskRenewal } from "@/util/task-renewal.mjs";
 import { addDays, formatDateHeading, getCamera, localDate, matchesTab, weekDays } from "./tasks-utils";
 
 export function useTasksPage() {
+  const { token } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [rules, setRules] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [rulesLoading, setRulesLoading] = useState(true);
   const [rulesLoadError, setRulesLoadError] = useState("");
+  const [rulesActionError, setRulesActionError] = useState("");
+  const [rulesNotice, setRulesNotice] = useState("");
+  const [deletingRuleId, setDeletingRuleId] = useState(null);
+  const [editingRule, setEditingRule] = useState(null);
+  const [rulesEditError, setRulesEditError] = useState("");
+  const [savingRule, setSavingRule] = useState(false);
   const [actionError, setActionError] = useState("");
   const [notice, setNotice] = useState("");
   const [completingId, setCompletingId] = useState(null);
@@ -21,6 +35,10 @@ export function useTasksPage() {
   const [optionsLoading, setOptionsLoading] = useState(true);
   const [optionsError, setOptionsError] = useState("");
   const [optionsReloadKey, setOptionsReloadKey] = useState(0);
+  const [employees, setEmployees] = useState([]);
+  const [employeesLoading, setEmployeesLoading] = useState(true);
+  const [employeesError, setEmployeesError] = useState("");
+  const [employeesReloadKey, setEmployeesReloadKey] = useState(0);
   const [selectedBatchId, setSelectedBatchId] = useState("");
   const [actionName, setActionName] = useState("");
   const [repeatDays, setRepeatDays] = useState("1");
@@ -43,6 +61,7 @@ export function useTasksPage() {
   const reloadTasks = useCallback(() => setReloadKey((key) => key + 1), []);
   const reloadRules = useCallback(() => setRulesReloadKey((key) => key + 1), []);
   const reloadCreateOptions = useCallback(() => setOptionsReloadKey((key) => key + 1), []);
+  const reloadEmployees = useCallback(() => setEmployeesReloadKey((key) => key + 1), []);
 
   useEffect(() => {
     let active = true;
@@ -51,7 +70,7 @@ export function useTasksPage() {
       setLoading(true);
       setLoadError("");
       try {
-        const result = await fetchTasks();
+        const result = await fetchTasks(token);
         if (active) setTasks(result);
       } catch (error) {
         if (active) {
@@ -66,7 +85,7 @@ export function useTasksPage() {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [reloadKey, token]);
 
   useEffect(() => {
     let active = true;
@@ -75,7 +94,7 @@ export function useTasksPage() {
       setRulesLoading(true);
       setRulesLoadError("");
       try {
-        const result = await fetchAffinageRules();
+        const result = await fetchAffinageRules(token);
         if (active) setRules(result);
       } catch (error) {
         if (active) {
@@ -90,7 +109,7 @@ export function useTasksPage() {
     return () => {
       active = false;
     };
-  }, [rulesReloadKey]);
+  }, [rulesReloadKey, token]);
 
   useEffect(() => {
     let active = true;
@@ -99,7 +118,7 @@ export function useTasksPage() {
       setOptionsLoading(true);
       setOptionsError("");
       try {
-        const result = await fetchCheeseBatches();
+        const result = await fetchCheeseBatches(token);
         if (active) setCheeseBatches(result);
       } catch (error) {
         if (active) {
@@ -114,7 +133,31 @@ export function useTasksPage() {
     return () => {
       active = false;
     };
-  }, [optionsReloadKey]);
+  }, [optionsReloadKey, token]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadEmployees() {
+      setEmployeesLoading(true);
+      setEmployeesError("");
+      try {
+        const users = await fetchUsers(token);
+        if (active) setEmployees(users.filter((user) => user.role === AUTH_ROLES.EMPLOYEE));
+      } catch (error) {
+        if (active) {
+          setEmployeesError(error instanceof Error ? error.message : "Не удалось загрузить сотрудников.");
+        }
+      } finally {
+        if (active) setEmployeesLoading(false);
+      }
+    }
+
+    if (token) loadEmployees();
+    return () => {
+      active = false;
+    };
+  }, [token, employeesReloadKey]);
 
   const cameras = useMemo(
     () => [...new Set(tasks.map((task) => getCamera(task.cheeseBatch.location)))].sort(),
@@ -128,14 +171,12 @@ export function useTasksPage() {
     () => [...new Set(tasks.map((task) => task.executedBy?.login).filter(Boolean))].sort(),
     [tasks],
   );
-  const executorOptions = useMemo(() => {
-    const byId = new Map();
-    tasks.forEach((task) => {
-      const user = task.executedBy;
-      if (user?.id) byId.set(user.id, { id: user.id, name: user.login });
-    });
-    return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  }, [tasks]);
+  const executorOptions = useMemo(
+    () => employees
+      .map((employee) => ({ id: employee.id, name: employee.login }))
+      .sort((a, b) => a.name.localeCompare(b.name, "ru")),
+    [employees],
+  );
   const batchOptions = useMemo(
     () => [...cheeseBatches]
       .sort((a, b) => b.id - a.id)
@@ -218,16 +259,69 @@ export function useTasksPage() {
     setRulesPage(1);
   }
 
+  async function handleDeleteRule(rule) {
+    if (!window.confirm(`Удалить правило «${rule.actionName}»?`)) return;
+
+    setDeletingRuleId(rule.id);
+    setRulesActionError("");
+    setRulesNotice("");
+    try {
+      await deleteAffinageRule(rule.id, token);
+      setRules((currentRules) => currentRules.filter((item) => item.id !== rule.id));
+      setRulesPage((currentPage) => Math.min(
+        currentPage,
+        Math.max(1, Math.ceil((rules.length - 1) / pageSize)),
+      ));
+      setRulesNotice(`Правило «${rule.actionName}» удалено.`);
+    } catch (error) {
+      setRulesActionError(error instanceof Error ? error.message : "Не удалось удалить правило аффинажа.");
+    } finally {
+      setDeletingRuleId(null);
+    }
+  }
+
+  function startEditingRule(rule) {
+    setRulesEditError("");
+    setRulesActionError("");
+    setRulesNotice("");
+    setEditingRule(rule);
+  }
+
+  async function handleUpdateRule(values) {
+    if (!editingRule) return;
+
+    setSavingRule(true);
+    setRulesEditError("");
+    setRulesActionError("");
+    setRulesNotice("");
+    try {
+      const updatedRule = await updateAffinageRule(editingRule.id, {
+        cheeseTypeId: editingRule.cheeseType.id,
+        actionName: values.actionName,
+        repeat: values.repeat,
+      }, token);
+      setRules((currentRules) => currentRules.map((item) => (
+        item.id === updatedRule.id ? updatedRule : item
+      )));
+      setEditingRule(null);
+      setRulesNotice(`Правило «${updatedRule.actionName}» изменено.`);
+    } catch (error) {
+      setRulesEditError(error instanceof Error ? error.message : "Не удалось изменить правило аффинажа.");
+    } finally {
+      setSavingRule(false);
+    }
+  }
+
   async function handleComplete(task) {
     setCompletingId(task.id);
     setActionError("");
     setNotice("");
     let completionConfirmed = false;
     try {
-      await completeTask(task.id);
+      await completeTask(task.id, token);
       completionConfirmed = true;
 
-      const updatedTasks = await fetchTasks();
+      const updatedTasks = await fetchTasks(token);
       setTasks(updatedTasks);
       const renewal = validateTaskRenewal({
         previousTasks: tasks,
@@ -262,7 +356,7 @@ export function useTasksPage() {
         plannedDate,
         repeatDays: Number(repeatDays),
         executedById: selectedExecutorId ? Number(selectedExecutorId) : undefined,
-      });
+      }, token);
       setCreateNotice("Задача создана и добавлена в список.");
       setSelectedBatchId("");
       setActionName("");
@@ -287,12 +381,20 @@ export function useTasksPage() {
     loadError,
     rulesLoading,
     rulesLoadError,
+    rulesActionError,
+    rulesNotice,
+    deletingRuleId,
+    editingRule,
+    rulesEditError,
+    savingRule,
     actionError,
     notice,
     completingId,
     cheeseBatches,
     optionsLoading,
     optionsError,
+    employeesLoading,
+    employeesError,
     selectedBatchId,
     actionName,
     repeatDays,
@@ -326,8 +428,13 @@ export function useTasksPage() {
     reloadTasks,
     reloadRules,
     reloadCreateOptions,
+    reloadEmployees,
     resetFilters,
     changeTab,
+    handleDeleteRule,
+    startEditingRule,
+    closeEditingRule: () => setEditingRule(null),
+    handleUpdateRule,
     handleComplete,
     handleCreateTask,
     setFilterCamera,

@@ -9,7 +9,7 @@ function cell(value, digits) {
   return value !== null ? value.toFixed(digits) : '—';
 }
 
-export function JournalTable({ batches }) {
+export function JournalTable({ batches, onEdit }) {
   return (
     <div className="dashboard-page__table-scroll">
       <table className="dashboard-page__table dashboard-journal__table">
@@ -23,12 +23,13 @@ export function JournalTable({ batches }) {
             <th scope="col">Жирность, %</th>
             <th scope="col">Белок, %</th>
             <th scope="col">Кислотность, °Т</th>
+            <th scope="col">Действия</th>
           </tr>
         </thead>
         <tbody>
           {!batches.length && (
             <tr>
-              <td className="dashboard-page__table-empty" colSpan={8}>
+              <td className="dashboard-page__table-empty" colSpan={9}>
                 По выбранным условиям партии не найдены.
               </td>
             </tr>
@@ -43,6 +44,15 @@ export function JournalTable({ batches }) {
               <td>{cell(batch.fatPercentage, 2)}</td>
               <td>{cell(batch.proteinPercentage, 2)}</td>
               <td>{cell(batch.acidity, 2)}</td>
+              <td>
+                <button
+                  className="dashboard-page__button dashboard-page__button--secondary"
+                  onClick={() => onEdit(batch)}
+                  type="button"
+                >
+                  Изменить
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>

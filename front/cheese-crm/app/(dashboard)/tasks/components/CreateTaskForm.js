@@ -1,9 +1,13 @@
 import { SearchSelect } from '@/app/ui/SearchSelect';
+import { DatePickerInput } from '@/app/ui/DatePickerInput';
 
 export function CreateTaskForm({
   optionsLoading,
   optionsError,
   onRetryOptions,
+  employeesLoading,
+  employeesError,
+  onRetryEmployees,
   createError,
   createNotice,
   batchOptions,
@@ -75,11 +79,10 @@ export function CreateTaskForm({
         </datalist>
         <label>
           <span>Плановая дата</span>
-          <input
+          <DatePickerInput
             name="plannedDate"
             onChange={(event) => onDateChange(event.target.value)}
             required
-            type="date"
             value={plannedDate}
           />
         </label>
@@ -96,14 +99,21 @@ export function CreateTaskForm({
             value={repeatDays}
           />
         </label>
+        {employeesError && (
+          <div className="dashboard-page__state dashboard-page__state--error dashboard-tasks__state-error" role="alert">
+            <p>Не удалось загрузить список сотрудников: {employeesError}</p>
+            <button className="dashboard-page__button dashboard-page__button--ghost" onClick={onRetryEmployees} type="button">Повторить</button>
+          </div>
+        )}
         <label>
           <span>Исполнитель</span>
           <SearchSelect
-            emptyMessage="Исполнителей пока нет"
+            disabled={employeesLoading || !!employeesError}
+            emptyMessage={employeesLoading ? 'Загружаем сотрудников…' : 'Сотрудников пока нет'}
             name="executedById"
             onChange={onExecutorChange}
             options={[{ id: '', name: 'Не назначать' }, ...executorOptions]}
-            placeholder="Не назначать"
+            placeholder={employeesLoading ? 'Загружаем сотрудников…' : 'Не назначать'}
             value={selectedExecutorId}
           />
         </label>
@@ -112,7 +122,7 @@ export function CreateTaskForm({
         </p>
         <button
           className="dashboard-page__button dashboard-page__button--primary dashboard-tasks__create-button"
-          disabled={creating || optionsLoading || !!optionsError || !selectedBatchId || !actionName.trim() || !plannedDate || !(Number(repeatDays) >= 1)}
+          disabled={creating || optionsLoading || !!optionsError || employeesLoading || !!employeesError || !selectedBatchId || !actionName.trim() || !plannedDate || !(Number(repeatDays) >= 1)}
           type="submit"
         >
           {creating ? 'Создаём…' : 'Создать задачу'}

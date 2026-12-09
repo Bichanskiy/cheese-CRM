@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { completeTask, fetchTasks } from '@/util/requests/tasks';
+import { useAuth } from '@/app/auth';
+import { completeTask, fetchTodayTasks } from '@/util/requests/tasks';
 import { getLocalDate, normalizeLocation } from './employee-utils';
 import { EmployeeHeader } from './components/EmployeeHeader';
 import { EmployeeChecklist } from './components/EmployeeChecklist';
@@ -10,6 +11,7 @@ import '@/app/styles/dashboard-common.css';
 import '@/app/styles/employee.css';
 
 export default function EmployeeShift() {
+  const { token } = useAuth();
   const [tasks, setTasks] = useState([]);
   const [checkedTaskIds, setCheckedTaskIds] = useState(() => new Set());
   const [comments, setComments] = useState({});
@@ -30,7 +32,7 @@ export default function EmployeeShift() {
       setLoading(true);
       setLoadError('');
       try {
-        const result = await fetchTasks();
+        const result = await fetchTodayTasks(token);
         if (active) setTasks(result);
       } catch (error) {
         if (active) {
@@ -45,10 +47,10 @@ export default function EmployeeShift() {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [reloadKey, token]);
 
   const shiftTasks = useMemo(
-    () => tasks.filter((task) => task.status === 'PENDING' && task.plannedDate <= today),
+    () => tasks.filter((task) => task.status === 'PENDING' && task.plannedDate === today),
     [tasks, today],
   );
   const groupedTasks = useMemo(() => {
@@ -95,7 +97,7 @@ export default function EmployeeShift() {
 
     try {
       for (const task of selectedTasks) {
-        await completeTask(task.id);
+        await completeTask(task.id, token);
         completed += 1;
         setTasks((current) => current.filter((item) => item.id !== task.id));
         setCheckedTaskIds((current) => {

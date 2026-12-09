@@ -30,7 +30,16 @@ public class MilkBatchesService {
 
     @Transactional
     public void addMilkBatches(MilkBatchesRequest request) {
+        if (request.getSupplierId() == null
+                || request.getVolume() == null
+                || request.getVolume().signum() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Укажи поставщика и положительный объём");
+        }
         Suppliers supplier = suppliersService.getSupplierById(request.getSupplierId());
+        if (supplier == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Поставщик не найден");
+        }
         LocalDateTime acceptanceDate = request.getAcceptanceDate();
         BigDecimal volume = request.getVolume();
         BigDecimal temperature = request.getTemperature();

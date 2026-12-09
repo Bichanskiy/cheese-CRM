@@ -40,12 +40,24 @@ public class CheeseBatchesService {
 
     @Transactional
     public void addCheeseBatches(CheeseBatchesRequest request){
+        if (request.getMilkBatchId() == null
+                || request.getCheeseTypeId() == null
+                || request.getWeight() == null
+                || request.getWeight().signum() <= 0
+                || request.getLocation() == null
+                || request.getLocation().isBlank()
+                || request.getLocation().strip().length() > 255) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Укажи партию молока, вид сыра, положительный вес и место хранения до 255 символов");
+        }
         MilkBatches milkBatch = milkBatchesRepository
                 .findById(request.getMilkBatchId())
-                .orElseThrow(() -> new EntityNotFoundException());
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Партия молока не найдена"));
         CheeseTypes cheeseType = cheeseTypesRepository
                 .findById(request.getCheeseTypeId())
-                .orElseThrow(() -> new EntityNotFoundException());
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Вид сыра не найден"));
         BigDecimal weight = request.getWeight();
         String location = request.getLocation();
 
@@ -61,6 +73,7 @@ public class CheeseBatchesService {
 
     @Transactional
     public void updateCheeseBatch(Long id, BigDecimal weight, String location) {
+
         CheeseBatches batch = findCheeseBatch(id);
 
         if (weight == null || weight.signum() <= 0

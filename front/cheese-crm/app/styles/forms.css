@@ -20,6 +20,10 @@
   box-shadow: var(--shadow-dialog);
 }
 
+.form-bg--wide {
+  width: min(100%, 720px);
+}
+
 .form-bg h2 {
   margin-bottom: var(--space-5);
   color: var(--ink-heading);

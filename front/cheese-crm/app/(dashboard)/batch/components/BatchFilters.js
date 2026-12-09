@@ -1,3 +1,5 @@
+import { DatePickerInput } from "@/app/ui/DatePickerInput";
+
 export function BatchFilters({
   filterDateFrom,
   filterDateTo,
@@ -11,19 +13,17 @@ export function BatchFilters({
     <div className="dashboard-page__filters">
       <label className="dashboard-page__filter">
         <span>Дата варки с</span>
-        <input
+        <DatePickerInput
           className="dashboard-page__control"
           onChange={(event) => onDateFromChange(event.target.value)}
-          type="date"
           value={filterDateFrom}
         />
       </label>
       <label className="dashboard-page__filter">
         <span>Дата варки по</span>
-        <input
+        <DatePickerInput
           className="dashboard-page__control"
           onChange={(event) => onDateToChange(event.target.value)}
-          type="date"
           value={filterDateTo}
         />
       </label>

@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/cheese")
-public class CheeeseBatchesController {
+@RequestMapping("/api/cheese")
+public class CheeseBatchesController {
 
     @Autowired
     private CheeseBatchesService cheeseBatchesService;

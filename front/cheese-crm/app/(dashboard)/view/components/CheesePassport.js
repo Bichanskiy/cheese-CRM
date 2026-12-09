@@ -8,6 +8,9 @@ export function CheesePassport({
   onSelectBatch,
   selectedTasks,
   todayStr,
+  tasksLoading = false,
+  tasksError = '',
+  onRetryTasks,
 }) {
   const milkBatch = selectedBatch?.milkBatch;
   const supplier = milkBatch?.supplier;
@@ -59,7 +62,22 @@ export function CheesePassport({
               <h3 id="batch-history-title">Уход за партией</h3>
               <span>{selectedTasks.length}</span>
             </div>
-            {selectedTasks.length ? (
+            {tasksLoading ? (
+              <p className="dashboard-page__state" aria-live="polite">Загружаем историю ухода…</p>
+            ) : tasksError ? (
+              <div className="dashboard-page__state dashboard-page__state--error" role="alert">
+                <p>{tasksError}</p>
+                {onRetryTasks && (
+                  <button
+                    className="dashboard-page__button dashboard-page__button--ghost"
+                    onClick={onRetryTasks}
+                    type="button"
+                  >
+                    Повторить
+                  </button>
+                )}
+              </div>
+            ) : selectedTasks.length ? (
               <ol className="dashboard-view__timeline">
                 {selectedTasks.map((task) => {
                   const type = statusType(task.status, task.plannedDate, todayStr);
