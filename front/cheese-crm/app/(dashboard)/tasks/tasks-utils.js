@@ -1,7 +1,5 @@
 import { taskStatusLabels } from '@/util/z-utils';
 
-export const weekDays = 7;
-
 export function localDate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -49,9 +47,9 @@ export function getStatus(task, today) {
   };
 }
 
-export function matchesTab(task, tab, today, weekEnd) {
+export function matchesTab(task, tab, today, weekStart, weekEnd) {
   if (tab === 'all') return true;
   if (tab === 'overdue') return task.status === 'PENDING' && task.plannedDate < today;
   if (tab === 'completed') return task.status === 'COMPLETED';
-  return task.plannedDate <= weekEnd;
+  return task.plannedDate >= weekStart && task.plannedDate <= weekEnd;
 }

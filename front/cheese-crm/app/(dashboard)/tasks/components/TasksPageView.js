@@ -2,13 +2,13 @@ import { TasksHeader } from './TasksHeader';
 import { TaskFilters } from './TaskFilters';
 import { RulesCard } from './RulesCard';
 import { TasksListCard } from './TasksListCard';
-import { CreateTaskForm } from './CreateTaskForm';
+import { CreateAffinageRuleForm } from './CreateAffinageRuleForm';
 
 export function TasksPageView({ vm }) {
   return (
     <main className="dashboard-page dashboard-tasks__wrapper">
       <TasksHeader activeTab={vm.activeTab} onChangeTab={vm.changeTab} tabCounts={vm.tabCounts} />
-      <div className="dashboard-tasks__columns">
+      <div className={`dashboard-tasks__columns${vm.activeTab === 'rules' ? '' : ' dashboard-tasks__columns_single'}`}>
         <section aria-label="Список задач" className="dashboard-tasks__main-column">
           {vm.activeTab !== 'rules' && (
             <TaskFilters
@@ -79,31 +79,24 @@ export function TasksPageView({ vm }) {
             />
           )}
         </section>
-        <CreateTaskForm
-          actionName={vm.actionName}
-          batchOptions={vm.batchOptions}
-          createError={vm.createError}
-          createNotice={vm.createNotice}
-          creating={vm.creating}
-          employeesError={vm.employeesError}
-          employeesLoading={vm.employeesLoading}
-          executorOptions={vm.executorOptions}
-          onActionChange={vm.setActionName}
-          onBatchChange={vm.setSelectedBatchId}
-          onDateChange={vm.setPlannedDate}
-          onExecutorChange={vm.setSelectedExecutorId}
-          onRepeatChange={vm.setRepeatDays}
-          onRetryOptions={vm.reloadCreateOptions}
-          onRetryEmployees={vm.reloadEmployees}
-          onSubmit={vm.handleCreateTask}
-          operationSuggestions={vm.operationSuggestions}
-          optionsError={vm.optionsError}
-          optionsLoading={vm.optionsLoading}
-          plannedDate={vm.plannedDate}
-          repeatDays={vm.repeatDays}
-          selectedBatchId={vm.selectedBatchId}
-          selectedExecutorId={vm.selectedExecutorId}
-        />
+        {vm.activeTab === 'rules' && (
+          <CreateAffinageRuleForm
+            actionName={vm.newRuleActionName}
+            cheeseTypeOptions={vm.cheeseTypeOptions}
+            cheeseTypesError={vm.cheeseTypesError}
+            cheeseTypesLoading={vm.cheeseTypesLoading}
+            createError={vm.createRuleError}
+            createNotice={vm.createRuleNotice}
+            creating={vm.creatingRule}
+            onActionChange={vm.setNewRuleActionName}
+            onCheeseTypeChange={vm.setSelectedCheeseTypeId}
+            onRepeatChange={vm.setNewRuleRepeatDays}
+            onRetryCheeseTypes={vm.reloadCheeseTypes}
+            onSubmit={vm.handleCreateRule}
+            repeatDays={vm.newRuleRepeatDays}
+            selectedCheeseTypeId={vm.selectedCheeseTypeId}
+          />
+        )}
       </div>
     </main>
   );

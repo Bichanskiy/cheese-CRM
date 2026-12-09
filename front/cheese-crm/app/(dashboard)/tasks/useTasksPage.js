@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/app/auth";
-import { addTask, completeTask, fetchTasks } from "@/util/requests/tasks";
-import { fetchUsers } from "@/util/requests/auth";
+import { completeTask, fetchTasks } from "@/util/requests/tasks";
 import {
+  addAffinageRule,
   deleteAffinageRule,
   fetchAffinageRules,
   updateAffinageRule,
 } from "@/util/requests/affinageRules";
-import { fetchCheeseBatches } from "@/util/requests/cheeseBatches";
-import { AUTH_ROLES } from "@/util/auth-roles";
+import { fetchCheeseTypes } from "@/util/requests/cheeseTypes";
 import { validateTaskRenewal } from "@/util/task-renewal.mjs";
-import { addDays, formatDateHeading, getCamera, localDate, matchesTab, weekDays } from "./tasks-utils";
+import { addDays, formatDateHeading, getCamera, localDate, matchesTab } from "./tasks-utils";
 
 export function useTasksPage() {
   const { token } = useAuth();
@@ -31,22 +30,16 @@ export function useTasksPage() {
   const [completingId, setCompletingId] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [rulesReloadKey, setRulesReloadKey] = useState(0);
-  const [cheeseBatches, setCheeseBatches] = useState([]);
-  const [optionsLoading, setOptionsLoading] = useState(true);
-  const [optionsError, setOptionsError] = useState("");
-  const [optionsReloadKey, setOptionsReloadKey] = useState(0);
-  const [employees, setEmployees] = useState([]);
-  const [employeesLoading, setEmployeesLoading] = useState(true);
-  const [employeesError, setEmployeesError] = useState("");
-  const [employeesReloadKey, setEmployeesReloadKey] = useState(0);
-  const [selectedBatchId, setSelectedBatchId] = useState("");
-  const [actionName, setActionName] = useState("");
-  const [repeatDays, setRepeatDays] = useState("1");
-  const [selectedExecutorId, setSelectedExecutorId] = useState("");
-  const [plannedDate, setPlannedDate] = useState(() => localDate(new Date()));
-  const [creating, setCreating] = useState(false);
-  const [createError, setCreateError] = useState("");
-  const [createNotice, setCreateNotice] = useState("");
+  const [cheeseTypes, setCheeseTypes] = useState([]);
+  const [cheeseTypesLoading, setCheeseTypesLoading] = useState(true);
+  const [cheeseTypesError, setCheeseTypesError] = useState("");
+  const [cheeseTypesReloadKey, setCheeseTypesReloadKey] = useState(0);
+  const [selectedCheeseTypeId, setSelectedCheeseTypeId] = useState("");
+  const [newRuleActionName, setNewRuleActionName] = useState("");
+  const [newRuleRepeatDays, setNewRuleRepeatDays] = useState("1");
+  const [creatingRule, setCreatingRule] = useState(false);
+  const [createRuleError, setCreateRuleError] = useState("");
+  const [createRuleNotice, setCreateRuleNotice] = useState("");
   const [activeTab, setActiveTab] = useState("week");
   const [filterCamera, setFilterCamera] = useState("");
   const [filterOperation, setFilterOperation] = useState("");
@@ -57,11 +50,11 @@ export function useTasksPage() {
   const pageSize = 10;
 
   const today = localDate(new Date());
-  const weekEnd = addDays(today, weekDays);
+  const weekStart = addDays(today, -7);
+  const weekEnd = addDays(today, 7);
   const reloadTasks = useCallback(() => setReloadKey((key) => key + 1), []);
   const reloadRules = useCallback(() => setRulesReloadKey((key) => key + 1), []);
-  const reloadCreateOptions = useCallback(() => setOptionsReloadKey((key) => key + 1), []);
-  const reloadEmployees = useCallback(() => setEmployeesReloadKey((key) => key + 1), []);
+  const reloadCheeseTypes = useCallback(() => setCheeseTypesReloadKey((key) => key + 1), []);
 
   useEffect(() => {
     let active = true;
@@ -114,50 +107,26 @@ export function useTasksPage() {
   useEffect(() => {
     let active = true;
 
-    async function loadCreateOptions() {
-      setOptionsLoading(true);
-      setOptionsError("");
+    async function loadCheeseTypes() {
+      setCheeseTypesLoading(true);
+      setCheeseTypesError("");
       try {
-        const result = await fetchCheeseBatches(token);
-        if (active) setCheeseBatches(result);
+        const result = await fetchCheeseTypes(token);
+        if (active) setCheeseTypes(result);
       } catch (error) {
         if (active) {
-          setOptionsError(error instanceof Error ? error.message : "Не удалось загрузить партии сыра.");
+          setCheeseTypesError(error instanceof Error ? error.message : "Не удалось загрузить виды сыра.");
         }
       } finally {
-        if (active) setOptionsLoading(false);
+        if (active) setCheeseTypesLoading(false);
       }
     }
 
-    loadCreateOptions();
+    loadCheeseTypes();
     return () => {
       active = false;
     };
-  }, [optionsReloadKey, token]);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadEmployees() {
-      setEmployeesLoading(true);
-      setEmployeesError("");
-      try {
-        const users = await fetchUsers(token);
-        if (active) setEmployees(users.filter((user) => user.role === AUTH_ROLES.EMPLOYEE));
-      } catch (error) {
-        if (active) {
-          setEmployeesError(error instanceof Error ? error.message : "Не удалось загрузить сотрудников.");
-        }
-      } finally {
-        if (active) setEmployeesLoading(false);
-      }
-    }
-
-    if (token) loadEmployees();
-    return () => {
-      active = false;
-    };
-  }, [token, employeesReloadKey]);
+  }, [cheeseTypesReloadKey, token]);
 
   const cameras = useMemo(
     () => [...new Set(tasks.map((task) => getCamera(task.cheeseBatch.location)))].sort(),
@@ -171,36 +140,15 @@ export function useTasksPage() {
     () => [...new Set(tasks.map((task) => task.executedBy?.login).filter(Boolean))].sort(),
     [tasks],
   );
-  const executorOptions = useMemo(
-    () => employees
-      .map((employee) => ({ id: employee.id, name: employee.login }))
-      .sort((a, b) => a.name.localeCompare(b.name, "ru")),
-    [employees],
-  );
-  const batchOptions = useMemo(
-    () => [...cheeseBatches]
+  const cheeseTypeOptions = useMemo(
+    () => [...cheeseTypes]
       .sort((a, b) => b.id - a.id)
-      .map((batch) => ({
-        id: batch.id,
-        name: `${batch.cheeseType.name} · партия ${String(batch.id).padStart(4, "0")} · ${batch.location || "без места"}`,
-      })),
-    [cheeseBatches],
-  );
-  const selectedBatch = useMemo(
-    () => cheeseBatches.find((batch) => String(batch.id) === String(selectedBatchId)),
-    [cheeseBatches, selectedBatchId],
-  );
-  const operationSuggestions = useMemo(
-    () => [...new Set(
-      rules
-        .filter((rule) => !selectedBatch || rule.cheeseType.id === selectedBatch.cheeseType.id)
-        .map((rule) => rule.actionName),
-    )].sort((a, b) => a.localeCompare(b, "ru")),
-    [rules, selectedBatch],
+      .map((cheeseType) => ({ id: cheeseType.id, name: cheeseType.name })),
+    [cheeseTypes],
   );
 
   const filteredTasks = useMemo(() => tasks
-    .filter((task) => matchesTab(task, activeTab, today, weekEnd))
+    .filter((task) => matchesTab(task, activeTab, today, weekStart, weekEnd))
     .filter((task) => !filterCamera || getCamera(task.cheeseBatch.location) === filterCamera)
     .filter((task) => !filterOperation || task.affinageRule.actionName === filterOperation)
     .filter((task) => !filterExecutor || task.executedBy?.login === filterExecutor)
@@ -208,7 +156,7 @@ export function useTasksPage() {
       const dateOrder = a.plannedDate.localeCompare(b.plannedDate) * (sortDirection === "desc" ? 1 : -1);
       return dateOrder || a.id - b.id;
     }),
-  [tasks, activeTab, today, weekEnd, filterCamera, filterOperation, filterExecutor, sortDirection]);
+  [tasks, activeTab, today, weekStart, weekEnd, filterCamera, filterOperation, filterExecutor, sortDirection]);
 
   const totalPages = Math.max(1, Math.ceil(filteredTasks.length / pageSize));
   const sortedRules = useMemo(
@@ -240,11 +188,11 @@ export function useTasksPage() {
   }, [paginatedTasks]);
 
   const tabCounts = useMemo(() => ({
-    week: tasks.filter((task) => matchesTab(task, "week", today, weekEnd)).length,
-    overdue: tasks.filter((task) => matchesTab(task, "overdue", today, weekEnd)).length,
-    completed: tasks.filter((task) => matchesTab(task, "completed", today, weekEnd)).length,
+    week: tasks.filter((task) => matchesTab(task, "week", today, weekStart, weekEnd)).length,
+    overdue: tasks.filter((task) => matchesTab(task, "overdue", today, weekStart, weekEnd)).length,
+    completed: tasks.filter((task) => matchesTab(task, "completed", today, weekStart, weekEnd)).length,
     rules: rules.length,
-  }), [tasks, rules, today, weekEnd]);
+  }), [tasks, rules, today, weekStart, weekEnd]);
 
   function resetFilters() {
     setFilterCamera("");
@@ -323,11 +271,12 @@ export function useTasksPage() {
 
       const updatedTasks = await fetchTasks(token);
       setTasks(updatedTasks);
+      const recurrenceStartDate = task.plannedDate > today ? task.plannedDate : today;
       const renewal = validateTaskRenewal({
         previousTasks: tasks,
         updatedTasks,
         originalTask: task,
-        expectedDate: addDays(today, task.affinageRule.repeat),
+        expectedDate: addDays(recurrenceStartDate, task.affinageRule.repeat),
       });
 
       if (!renewal.ok) {
@@ -344,37 +293,34 @@ export function useTasksPage() {
     }
   }
 
-  async function handleCreateTask(event) {
+  async function handleCreateRule(event) {
     event.preventDefault();
-    setCreating(true);
-    setCreateError("");
-    setCreateNotice("");
+    setCreatingRule(true);
+    setCreateRuleError("");
+    setCreateRuleNotice("");
     try {
-      await addTask({
-        cheeseBatchId: Number(selectedBatchId),
-        actionName: actionName.trim(),
-        plannedDate,
-        repeatDays: Number(repeatDays),
-        executedById: selectedExecutorId ? Number(selectedExecutorId) : undefined,
+      await addAffinageRule({
+        cheeseTypeId: Number(selectedCheeseTypeId),
+        actionName: newRuleActionName.trim(),
+        repeat: Number(newRuleRepeatDays),
       }, token);
-      setCreateNotice("Задача создана и добавлена в список.");
-      setSelectedBatchId("");
-      setActionName("");
-      setRepeatDays("1");
-      setSelectedExecutorId("");
-      setPlannedDate(today);
-      reloadTasks();
+      setCreateRuleNotice(
+        "Правило создано. Для новых партий задачи будут формироваться отдельно; существующим партиям backend автоматически задачу не добавляет.",
+      );
+      setSelectedCheeseTypeId("");
+      setNewRuleActionName("");
+      setNewRuleRepeatDays("1");
+      reloadRules();
     } catch (error) {
-      setCreateError(error instanceof Error ? error.message : "Не удалось создать задачу.");
+      setCreateRuleError(error instanceof Error ? error.message : "Не удалось создать правило аффинажа.");
     } finally {
-      setCreating(false);
+      setCreatingRule(false);
     }
   }
 
   return {
     pageSize,
     today,
-    weekEnd,
     tasks,
     rules,
     loading,
@@ -390,19 +336,14 @@ export function useTasksPage() {
     actionError,
     notice,
     completingId,
-    cheeseBatches,
-    optionsLoading,
-    optionsError,
-    employeesLoading,
-    employeesError,
-    selectedBatchId,
-    actionName,
-    repeatDays,
-    selectedExecutorId,
-    plannedDate,
-    creating,
-    createError,
-    createNotice,
+    cheeseTypesLoading,
+    cheeseTypesError,
+    selectedCheeseTypeId,
+    newRuleActionName,
+    newRuleRepeatDays,
+    creatingRule,
+    createRuleError,
+    createRuleNotice,
     activeTab,
     filterCamera,
     filterOperation,
@@ -413,10 +354,7 @@ export function useTasksPage() {
     cameras,
     operations,
     executors,
-    executorOptions,
-    batchOptions,
-    selectedBatch,
-    operationSuggestions,
+    cheeseTypeOptions,
     filteredTasks,
     totalPages,
     sortedRules,
@@ -427,8 +365,7 @@ export function useTasksPage() {
     tabCounts,
     reloadTasks,
     reloadRules,
-    reloadCreateOptions,
-    reloadEmployees,
+    reloadCheeseTypes,
     resetFilters,
     changeTab,
     handleDeleteRule,
@@ -436,17 +373,15 @@ export function useTasksPage() {
     closeEditingRule: () => setEditingRule(null),
     handleUpdateRule,
     handleComplete,
-    handleCreateTask,
+    handleCreateRule,
     setFilterCamera,
     setFilterOperation,
     setFilterExecutor,
     setSortDirection,
     setPage,
     setRulesPage,
-    setSelectedBatchId,
-    setActionName,
-    setRepeatDays,
-    setSelectedExecutorId,
-    setPlannedDate,
+    setSelectedCheeseTypeId,
+    setNewRuleActionName,
+    setNewRuleRepeatDays,
   };
 }
