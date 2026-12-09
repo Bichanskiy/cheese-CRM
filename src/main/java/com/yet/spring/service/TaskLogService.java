@@ -71,7 +71,7 @@ public class TaskLogService {
     @Transactional()
     public List<TaskLog> getTodayTasks() {
         return taskLogRepository.findPendingUpToDate(
-                TaskStatus.PENDING.name(),
+                TaskStatus.PENDING.getDatabaseValue(),
                 LocalDate.now()
         );
     }
