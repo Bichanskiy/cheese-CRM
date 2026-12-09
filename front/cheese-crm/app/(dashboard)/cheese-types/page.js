@@ -1,13 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/app/auth';
 import { PageHeader } from '@/app/ui/PageHeader';
-import { fetchCheeseTypes, updateCheeseType } from '@/util/requests/cheeseTypes';
+import { addCheeseType, fetchCheeseTypes, updateCheeseType } from '@/util/requests/cheeseTypes';
 import { EditCheeseTypeForm } from './components/EditCheeseTypeForm';
 import '../../styles/dashboard-common.css';
 
 export default function CheeseTypes() {
+  const { token } = useAuth();
   const [cheeseTypes, setCheeseTypes] = useState([]);
+  const [newTypeName, setNewTypeName] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState('');
+  const [addNotice, setAddNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -36,6 +42,35 @@ export default function CheeseTypes() {
       active = false;
     };
   }, []);
+
+  async function handleAdd(event) {
+    event.preventDefault();
+    setAdding(true);
+    setAddError('');
+    setAddNotice('');
+
+    const name = newTypeName.trim();
+    try {
+      await addCheeseType({ name }, token);
+      setNewTypeName('');
+      setAddNotice(`Тип сыра «${name}» добавлен.`);
+
+      try {
+        const result = await fetchCheeseTypes(token);
+        setCheeseTypes(result);
+      } catch (refreshError) {
+        setAddError(
+          `Тип сыра добавлен, но список не удалось обновить: ${
+            refreshError instanceof Error ? refreshError.message : 'неизвестная ошибка.'
+          }`,
+        );
+      }
+    } catch (addTypeError) {
+      setAddError(addTypeError instanceof Error ? addTypeError.message : 'Не удалось добавить тип сыра.');
+    } finally {
+      setAdding(false);
+    }
+  }
 
   async function handleUpdate(name) {
     setSaving(true);
@@ -66,6 +101,30 @@ export default function CheeseTypes() {
         />
       )}
       <PageHeader eyebrow="Справочники" title="Виды сыра" />
+      <section aria-labelledby="cheese-type-create-title" className="dashboard-page__card dashboard-page__panel">
+        <h2 className="dashboard-page__card-title" id="cheese-type-create-title">Добавить тип сыра</h2>
+        {addNotice && <p className="dashboard-page__message dashboard-page__message--success" role="status">{addNotice}</p>}
+        {addError && <p className="dashboard-page__message dashboard-page__message--error" role="alert">{addError}</p>}
+        <form className="dashboard-page__filters" onSubmit={handleAdd}>
+          <label className="dashboard-page__filter">
+            Название
+            <input
+              className="dashboard-page__control"
+              maxLength={100}
+              onChange={(event) => setNewTypeName(event.target.value)}
+              required
+              value={newTypeName}
+            />
+          </label>
+          <button
+            className="dashboard-page__button dashboard-page__button--primary"
+            disabled={adding || !newTypeName.trim()}
+            type="submit"
+          >
+            {adding ? 'Добавляем…' : 'Добавить тип'}
+          </button>
+        </form>
+      </section>
       <section className="dashboard-page__card dashboard-page__panel">
         <p className="dashboard-page__result-count">Всего типов: {cheeseTypes.length}</p>
         {notice && <p className="dashboard-page__message dashboard-page__message--success" role="status">{notice}</p>}
