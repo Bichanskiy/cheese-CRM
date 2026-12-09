@@ -1,4 +1,5 @@
 import { Fraunces, Manrope } from "next/font/google";
+import { AuthProvider } from "@/app/auth";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -25,7 +26,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ru" className={`${manrope.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

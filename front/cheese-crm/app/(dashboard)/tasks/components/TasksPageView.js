@@ -42,6 +42,16 @@ export function TasksPageView({ vm }) {
             <RulesCard
               onPageChange={vm.setRulesPage}
               onRetry={vm.reloadRules}
+              onDelete={vm.handleDeleteRule}
+              onEdit={vm.startEditingRule}
+              onCloseEdit={vm.closeEditingRule}
+              onSaveEdit={vm.handleUpdateRule}
+              editingRule={vm.editingRule}
+              rulesEditError={vm.rulesEditError}
+              savingRule={vm.savingRule}
+              deleteError={vm.rulesActionError}
+              deleteNotice={vm.rulesNotice}
+              deletingRuleId={vm.deletingRuleId}
               pageSize={vm.pageSize}
               paginatedRules={vm.paginatedRules}
               rulesLoadError={vm.rulesLoadError}
@@ -75,6 +85,8 @@ export function TasksPageView({ vm }) {
           createError={vm.createError}
           createNotice={vm.createNotice}
           creating={vm.creating}
+          employeesError={vm.employeesError}
+          employeesLoading={vm.employeesLoading}
           executorOptions={vm.executorOptions}
           onActionChange={vm.setActionName}
           onBatchChange={vm.setSelectedBatchId}
@@ -82,6 +94,7 @@ export function TasksPageView({ vm }) {
           onExecutorChange={vm.setSelectedExecutorId}
           onRepeatChange={vm.setRepeatDays}
           onRetryOptions={vm.reloadCreateOptions}
+          onRetryEmployees={vm.reloadEmployees}
           onSubmit={vm.handleCreateTask}
           operationSuggestions={vm.operationSuggestions}
           optionsError={vm.optionsError}

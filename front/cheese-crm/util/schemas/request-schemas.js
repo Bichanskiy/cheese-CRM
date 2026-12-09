@@ -1,6 +1,17 @@
 import { z } from "zod"
 import { decimal,  localDateTime} from "@/util/z-utils"
 
+const userLoginSchema = z.object({
+    login: z.string().trim().min(1, "Укажите логин").max(100, "Логин не должен превышать 100 символов"),
+    password: z.string().min(1, "Укажите пароль")
+})
+
+export const loginRequestSchema = userLoginSchema
+
+export const createUserRequestSchema = userLoginSchema.extend({
+    role: z.enum(["admin", "employee"], "Выберите допустимую роль")
+})
+
 
 export const milkBatchRequestSchema = z.object({
     supplierId: z.number().int().positive("Choose the supplier"),
@@ -17,25 +28,32 @@ export const cheeseBatchRequestSchema = z.object({
     milkBatchId: z.number().int().positive("Choose milk batch"),
     cheeseTypeId: z.number().int().positive("Choose cheese type"),
     weight: decimal(10, 2).nonnegative("Weight must be non negative"),
-    location: z.string().min(1, "Choose location").max(255)
+    location: z.string().trim().min(1, "Choose location").max(255)
 })
 
+export const cheeseBatchUpdateRequestSchema = z.object({
+    weight: decimal(10, 2).positive("Weight must be greater than 0"),
+    location: z.string().trim().min(1, "Choose location").max(255)
+})
 
 export const affinageRuleRequestSchema = z.object({
     cheeseTypeId: z.number().int().positive("Choose cheese type"),
-    actionName: z.string(),
-    repeat: z.number() //repeat per day
+    actionName: z.string().trim().min(1, "Укажите операцию").max(255, "Слишком длинное название операции"),
+    repeat: z.number().int().min(1, "Повторение должно быть не меньше 1 дня")
 })
+export const affinageRuleUpdateRequestSchema = affinageRuleRequestSchema
 
 
 export const cheeseTypeRequestSchema = z.object({
-    name: z.string().trim().min(1, "Please give a type")
+    name: z.string().trim().min(1, "Please give a type").max(100, "Название не должно превышать 100 символов")
 })
-
+export const cheeseTypeUpdateRequestSchema = cheeseTypeRequestSchema
 
 export const supplierRequestSchema = z.object({
-    name: z.string().trim().min(1, "Please give a supplier")
+    name: z.string().trim().min(1, "Please give a supplier").max(255, "Название не должно превышать 255 символов")
 })
+export const supplierUpdateRequestSchema = supplierRequestSchema
+export const milkBatchUpdateRequestSchema = milkBatchRequestSchema
 
 
 export const taskRequestSchema = z.object({

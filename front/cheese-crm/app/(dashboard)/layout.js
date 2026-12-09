@@ -1,11 +1,15 @@
 import { Menu } from "@/app/ui/Menu"
+import { AuthGate } from "@/app/auth"
+import { ROUTE_ROLES } from "@/util/auth-roles"
 import "../styles/dashboard.css"
 
 export default function DashboardLayout({children}) {
     return(
-        <div className="dashboard-wrapper">
-            <Menu role="manager"></Menu>
-            {children}
-        </div>
+        <AuthGate allowedRoles={ROUTE_ROLES.manager}>
+            <div className="dashboard-wrapper">
+                <Menu />
+                {children}
+            </div>
+        </AuthGate>
     )
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useState } from "react";
+import { useAuth } from "@/app/auth";
 import {
     addCheeseBatchAction,
     getCheeseBatchOptionsAction
@@ -9,11 +10,12 @@ import { ModalDialog } from "@/app/ui/ModalDialog";
 import { SearchSelect } from "@/app/ui/SearchSelect";
 
 export function AddCheeseBatchForm({ onClose, onSuccess }) {
+    const { token } = useAuth();
     const [options, setOptions] = useState(null);
     const [loadError, setLoadError] = useState("");
     const [selectedMilkBatchId, setSelectedMilkBatchId] = useState("");
     const [selectedCheeseTypeId, setSelectedCheeseTypeId] = useState("");
-    const [state, formAction, isPending] = useActionState(addCheeseBatchAction, {
+    const [state, formAction, isPending] = useActionState(addCheeseBatchAction.bind(null, token), {
         message: "",
         success: false
     });
@@ -26,12 +28,15 @@ export function AddCheeseBatchForm({ onClose, onSuccess }) {
     }, [state.success, onSuccess, onClose]);
 
     useEffect(() => {
-        getCheeseBatchOptionsAction()
+        if (!token) return undefined;
+
+        getCheeseBatchOptionsAction(token)
             .then(setOptions)
             .catch((error) => {
                 setLoadError(error instanceof Error ? error.message : "Не удалось загрузить данные.");
             });
-    }, []);
+        return undefined;
+    }, [token]);
 
     return (
         <ModalDialog onClose={onClose} title="Новая варка" titleId="cheese-batch-form-title">
@@ -66,7 +71,11 @@ export function AddCheeseBatchForm({ onClose, onSuccess }) {
                 </label>
                 <label className="form-field">
                     Место хранения
-                    <input maxLength="255" name="location" required />
+                    <input
+                        maxLength="255"
+                        name="location"
+                        required
+                    />
                 </label>
 
                 {loadError && <p className="form-message">{loadError}</p>}
@@ -76,15 +85,14 @@ export function AddCheeseBatchForm({ onClose, onSuccess }) {
                 {!loadError && options && !options.cheeseTypes.length && (
                     <p className="form-message">Сначала добавьте тип сыра.</p>
                 )}
+                <p className="form-hint form-field--full">
+                    Дата варки устанавливается сервером автоматически.
+                </p>
                 {state.message && (
                     <p className={state.success ? "form-message form-message--success" : "form-message"}>
                         {state.message}
                     </p>
                 )}
-                <p className="form-hint form-field--full">
-                    Дата варки ставится автоматически.
-                </p>
-
                 <div className="form-actions form-field--full">
                     <button className="form-button form-button--secondary" onClick={onClose} type="button">
                         Закрыть

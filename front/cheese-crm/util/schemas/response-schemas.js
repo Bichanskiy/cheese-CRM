@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { sessionTokenSchema } from "@/util/z-utils"
 
 export const cheeseTypeResponseSchema = z.object({
     id: z.number().int(),
@@ -19,7 +20,11 @@ export const userResponseSchema = z.object({
     login: z.string(),
     role: z.string()
 })
+export const currentUserResponseSchema = z.object({
+    role: z.string()
+})
 export const usersResponseSchema = z.array(userResponseSchema)
+export const sessionTokenResponseSchema = sessionTokenSchema
 
 
 export const milkBatchResponseSchema = z.object({
@@ -54,7 +59,6 @@ export const cheeseBatchResponseSchema = z.object({
     location: z.string()
 })
 export const cheeseBatchesResponseSchema = z.array(cheeseBatchResponseSchema)
-
 
 export const taskLogResponseSchema = z.object({
     id: z.number().int().positive(),

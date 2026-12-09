@@ -1,4 +1,5 @@
 import { SearchSelect } from "@/app/ui/SearchSelect";
+import { DatePickerInput } from "@/app/ui/DatePickerInput";
 
 export function JournalFilters({
   filterDateFrom,
@@ -16,19 +17,17 @@ export function JournalFilters({
     <div className="dashboard-page__filters">
       <label className="dashboard-page__filter">
         <span>Дата приёмки с</span>
-        <input
+        <DatePickerInput
           className="dashboard-page__control"
           onChange={(event) => onDateFromChange(event.target.value)}
-          type="date"
           value={filterDateFrom}
         />
       </label>
       <label className="dashboard-page__filter">
         <span>Дата приёмки по</span>
-        <input
+        <DatePickerInput
           className="dashboard-page__control"
           onChange={(event) => onDateToChange(event.target.value)}
-          type="date"
           value={filterDateTo}
         />
       </label>

@@ -1,4 +1,4 @@
-export function SuppliersTable({ suppliers, actionLoading, onDelete }) {
+export function SuppliersTable({ suppliers, actionLoading, onDelete, onEdit }) {
   return (
     <div className="dashboard-page__table-scroll">
       <table className="dashboard-page__table">
@@ -9,6 +9,14 @@ export function SuppliersTable({ suppliers, actionLoading, onDelete }) {
               <td>{supplier.id}</td>
               <td><strong>{supplier.name}</strong></td>
               <td>
+                <button
+                  className="dashboard-page__button dashboard-page__button--secondary"
+                  disabled={actionLoading}
+                  onClick={() => onEdit(supplier)}
+                  type="button"
+                >
+                  Изменить
+                </button>{' '}
                 <button
                   className="dashboard-page__button dashboard-page__button--danger"
                   disabled={actionLoading}

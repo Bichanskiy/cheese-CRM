@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import '@/app/styles/forms.css';
 
-export function ModalDialog({ title, titleId, onClose, children }) {
+export function ModalDialog({ title, titleId, onClose, children, className = '' }) {
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
 
@@ -35,7 +35,7 @@ export function ModalDialog({ title, titleId, onClose, children }) {
       <section
         aria-labelledby={titleId}
         aria-modal="true"
-        className="form-bg"
+        className={['form-bg', className].filter(Boolean).join(' ')}
         onClick={(event) => event.stopPropagation()}
         ref={dialogRef}
         role="dialog"

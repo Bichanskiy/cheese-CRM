@@ -37,6 +37,10 @@
   list-style: none;
 }
 
+.search-select__options--inline {
+  position: static;
+}
+
 .search-select__option {
   padding: 10px var(--space-3);
   color: var(--ink-heading);

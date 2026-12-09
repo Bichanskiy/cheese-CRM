@@ -26,3 +26,4 @@ export const taskStatusLabels = {
 
 
 export const idSchema = z.number().int().positive();
+export const sessionTokenSchema = z.uuid();

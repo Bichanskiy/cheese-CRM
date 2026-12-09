@@ -2,25 +2,29 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/app/auth';
+import { AUTH_ROLES, getHomeRouteForRole } from '@/util/auth-roles';
 import { MenuIcon } from './MenuIcon';
 import '../styles/dashboard.css';
 
 const menuSections = [
   {
-    role: 'manager',
+    roles: [AUTH_ROLES.ADMIN],
     label: 'Панель управления',
     items: [
       { href: '/view', label: 'Обзор', icon: 'overview' },
       { href: '/journal', label: 'Журнал сырья', icon: 'journal' },
       { href: '/batch', label: 'Партии сыра', icon: 'batches' },
       { href: '/tasks', label: 'Задачи аффинажа', icon: 'tasks' },
+      { href: '/cheese-types', label: 'Виды сыра', icon: 'cheese' },
       { href: '/racks', label: 'Камеры и стеллажи', icon: 'racks' },
       { href: '/suppliers', label: 'Поставщики', icon: 'suppliers' },
+      { href: '/employees', label: 'Сотрудники', icon: 'employee' },
     ],
   },
   {
-    role: 'employee',
+    roles: [AUTH_ROLES.ADMIN, AUTH_ROLES.EMPLOYEE],
     label: 'Для сотрудников',
     items: [
       { href: '/employee', label: 'Сменный чек-лист', icon: 'employee' },
@@ -28,9 +32,34 @@ const menuSections = [
   },
 ];
 
-export function Menu({ role = 'manager' }) {
+const roleLabels = {
+  [AUTH_ROLES.ADMIN]: 'Администратор',
+  [AUTH_ROLES.EMPLOYEE]: 'Сотрудник',
+};
+
+export function Menu() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { currentUser, signOut } = useAuth();
+  const homeRoute = getHomeRouteForRole(currentUser?.role) ?? '/login';
   const [expanded, setExpanded] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
+  const [loggingOut, setLoggingOut] = useState(false);
+  const visibleSections = menuSections.filter(({ roles }) => roles.includes(currentUser?.role));
+
+  async function handleSignOut() {
+    setLoggingOut(true);
+    setLogoutError('');
+    try {
+      await signOut();
+      router.replace('/login');
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : 'Не удалось выйти из системы.');
+      setExpanded(true);
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   return (
     <nav
@@ -51,7 +80,7 @@ export function Menu({ role = 'manager' }) {
         <Link
           aria-label="Сыроварня"
           className="main-menu__title"
-          href="/"
+          href={homeRoute}
           onClick={() => setExpanded(false)}
         >
           <MenuIcon name="cheese" />
@@ -59,7 +88,7 @@ export function Menu({ role = 'manager' }) {
         </Link>
       </div>
       <div className="main-menu__sections" id="main-menu-links">
-        {menuSections.map(({ label: sectionLabel, items }) => (
+        {visibleSections.map(({ label: sectionLabel, items }) => (
           <section aria-label={sectionLabel} className="main-menu__section" key={sectionLabel}>
             <p className="main-menu__section-label">{sectionLabel}</p>
             <div className="main-menu__links">
@@ -86,12 +115,24 @@ export function Menu({ role = 'manager' }) {
       </div>
       <p className="main-menu__worker">
         <span className="main-menu__worker-icon" aria-hidden="true">
-          {role === 'employee' ? 'С' : 'Т'}
+          ✓
         </span>
         <span className="main-menu__worker-text">
-          {role === 'employee' ? 'Сотрудник' : 'Главный технолог'}<br />[ФИО]
+          {roleLabels[currentUser?.role] ?? currentUser?.role}
         </span>
       </p>
+      <button
+        aria-label="Выйти из системы"
+        className="main-menu__logout"
+        disabled={loggingOut}
+        onClick={handleSignOut}
+        title="Выйти из системы"
+        type="button"
+      >
+        <span aria-hidden="true">↪</span>
+        <span className="main-menu__logout-text">{loggingOut ? 'Выходим…' : 'Выйти'}</span>
+      </button>
+      {logoutError && <p className="main-menu__logout-error" role="alert">{logoutError}</p>}
     </nav>
   );
 }

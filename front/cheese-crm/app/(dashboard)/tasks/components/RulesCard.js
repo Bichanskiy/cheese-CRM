@@ -1,6 +1,18 @@
+import { EditAffinageRuleForm } from './EditAffinageRuleForm';
+
 export function RulesCard({
   rulesLoading,
   rulesLoadError,
+  deleteError,
+  deleteNotice,
+  deletingRuleId,
+  onDelete,
+  editingRule,
+  rulesEditError,
+  savingRule,
+  onEdit,
+  onCloseEdit,
+  onSaveEdit,
   onRetry,
   sortedRules,
   paginatedRules,
@@ -11,6 +23,15 @@ export function RulesCard({
 }) {
   return (
     <section aria-label="Правила аффинажа" className="dashboard-page__card dashboard-tasks__list-card">
+      {editingRule && (
+        <EditAffinageRuleForm
+          error={rulesEditError}
+          onClose={onCloseEdit}
+          onSubmit={onSaveEdit}
+          rule={editingRule}
+          saving={savingRule}
+        />
+      )}
       {rulesLoading && <p className="dashboard-page__state dashboard-tasks__state">Загружаем правила аффинажа…</p>}
       {!rulesLoading && rulesLoadError && (
         <div className="dashboard-page__state dashboard-page__state--error dashboard-tasks__state-error" role="alert">
@@ -20,6 +41,12 @@ export function RulesCard({
       )}
       {!rulesLoading && !rulesLoadError && !sortedRules.length && (
         <p className="dashboard-page__state dashboard-tasks__state">Правил аффинажа пока нет.</p>
+      )}
+      {deleteError && (
+        <p className="dashboard-page__state dashboard-page__state--error" role="alert">{deleteError}</p>
+      )}
+      {deleteNotice && (
+        <p className="dashboard-page__message dashboard-page__message--success" role="status">{deleteNotice}</p>
       )}
       {!rulesLoading && !rulesLoadError && paginatedRules.length > 0 && (
         <>
@@ -31,6 +58,7 @@ export function RulesCard({
                   <th scope="col">Тип сыра</th>
                   <th scope="col">Операция</th>
                   <th scope="col">Повторять каждые</th>
+                  <th scope="col">Действия</th>
                 </tr>
               </thead>
               <tbody>
@@ -51,6 +79,24 @@ export function RulesCard({
                     <td>
                       <span className="dashboard-tasks__mobile-label">Повторять каждые</span>
                       {rule.repeat} {rule.repeat === 1 ? 'день' : 'дней'}
+                    </td>
+                    <td className="dashboard-tasks__action">
+                      <button
+                        className="dashboard-page__button dashboard-page__button--secondary"
+                        disabled={deletingRuleId !== null || savingRule}
+                        onClick={() => onEdit(rule)}
+                        type="button"
+                      >
+                        Изменить
+                      </button>{' '}
+                      <button
+                        className="dashboard-page__button dashboard-page__button--danger"
+                        disabled={deletingRuleId !== null || savingRule}
+                        onClick={() => onDelete(rule)}
+                        type="button"
+                      >
+                        {deletingRuleId === rule.id ? 'Удаление…' : 'Удалить'}
+                      </button>
                     </td>
                   </tr>
                 ))}

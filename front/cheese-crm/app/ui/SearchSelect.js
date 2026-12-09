@@ -17,6 +17,7 @@ export function SearchSelect({
   required = false,
   emptyMessage = 'Ничего не найдено',
   ariaLabel,
+  dropdownMode = 'overlay',
 }) {
   const listId = useId();
   const [query, setQuery] = useState('');
@@ -106,7 +107,11 @@ export function SearchSelect({
       />
       <input type="hidden" name={name} value={normalizedValue} />
       {open && !disabled && (
-        <ul className="search-select__options" id={listId} role="listbox">
+        <ul
+          className={`search-select__options${dropdownMode === 'inline' ? ' search-select__options--inline' : ''}`}
+          id={listId}
+          role="listbox"
+        >
           {filteredOptions.length ? filteredOptions.map((option, index) => (
             <li
               aria-selected={String(option.id) === String(normalizedValue)}

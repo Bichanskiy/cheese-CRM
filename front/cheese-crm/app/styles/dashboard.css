@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin: auto 0 0;
+  margin: 0;
   color: var(--menu-text);
   font-size: 14px;
 }
@@ -196,6 +196,56 @@
   border-radius: 50%;
   background: rgb(255 255 255 / 12%);
   font-weight: 700;
+}
+
+.main-menu__logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  min-height: 44px;
+  margin: auto auto 0;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--menu-text);
+  cursor: pointer;
+}
+
+.main-menu__logout:hover:not(:disabled) {
+  background: var(--menu-hover);
+}
+
+.main-menu__logout:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.main-menu__logout-text,
+.main-menu__logout-error {
+  display: none;
+}
+
+.main-menu--expanded .main-menu__logout {
+  justify-content: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 10px var(--space-3);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.main-menu--expanded .main-menu__logout-text,
+.main-menu--expanded .main-menu__logout-error {
+  display: block;
+}
+
+.main-menu__logout-error {
+  margin: 0;
+  color: var(--menu-text);
+  font-size: 12px;
 }
 
 .main-menu--expanded .main-menu__worker-text {
@@ -316,6 +366,20 @@
 
   .main-menu__worker {
     display: none;
+  }
+
+  .main-menu__logout {
+    display: none;
+  }
+
+  .main-menu--expanded .main-menu__logout {
+    display: flex;
+    margin: 0 auto;
+  }
+
+  .main-menu--expanded .main-menu__logout-text,
+  .main-menu--expanded .main-menu__logout-error {
+    display: block;
   }
 
   .main-menu--expanded .main-menu__link-text {

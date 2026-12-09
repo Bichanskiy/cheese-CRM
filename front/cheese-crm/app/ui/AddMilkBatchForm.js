@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useState } from "react";
+import { useAuth } from "@/app/auth";
 import {
     addMilkBatchAction,
     getSuppliersAction
@@ -9,10 +10,11 @@ import { ModalDialog } from "@/app/ui/ModalDialog";
 import { SearchSelect } from "@/app/ui/SearchSelect";
 
 export function AddMilkBatchForm({ onClose, onSuccess }) {
+    const { token } = useAuth();
     const [suppliers, setSuppliers] = useState(null);
     const [supplierError, setSupplierError] = useState("");
     const [selectedSupplierId, setSelectedSupplierId] = useState("");
-    const [state, formAction, isPending] = useActionState(addMilkBatchAction, {
+    const [state, formAction, isPending] = useActionState(addMilkBatchAction.bind(null, token), {
         message: "",
         success: false
     });
@@ -25,13 +27,16 @@ export function AddMilkBatchForm({ onClose, onSuccess }) {
     }, [state.success, onSuccess, onClose]);
 
     useEffect(() => {
-        getSuppliersAction()
+        if (!token) return undefined;
+
+        getSuppliersAction(token)
             .then(setSuppliers)
             .catch((error) => {
                 setSupplierError(error instanceof Error ? error.message : "Не удалось загрузить поставщиков.");
                 setSuppliers([]);
             });
-    }, []);
+        return undefined;
+    }, [token]);
 
     return (
         <ModalDialog onClose={onClose} title="Новая партия молока" titleId="milk-batch-form-title">

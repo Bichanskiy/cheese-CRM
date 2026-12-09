@@ -1,8 +1,33 @@
+.dashboard-batch__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.dashboard-batch__list-card,
+.dashboard-batch__content .dashboard-view__passport-card {
+  padding: var(--space-5);
+}
+
 .dashboard-batch__table {
-  min-width: 720px;
+  min-width: 820px;
 }
 
 .dashboard-batch__table th,
 .dashboard-batch__table td {
   white-space: nowrap;
+}
+
+@media (max-width: 1150px) {
+  .dashboard-batch__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .dashboard-batch__list-card,
+  .dashboard-batch__content .dashboard-view__passport-card {
+    padding: var(--space-4);
+  }
 }
