@@ -68,10 +68,11 @@ public class TaskLogService {
         taskLogRepository.save(newTaskLog);
     }
 
-    @Transactional
+    @Transactional()
     public List<TaskLog> getTodayTasks() {
-        return taskLogRepository
-                .findPendingUpToDate(
-                        TaskStatus.PENDING, LocalDate.now());
+        return taskLogRepository.findPendingUpToDate(
+                TaskStatus.PENDING.getDatabaseValue(),
+                LocalDate.now()
+        );
     }
 }
