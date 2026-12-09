@@ -1,10 +1,9 @@
 package com.yet.spring.controller;
 
+import com.yet.spring.AccessCheck;
 import com.yet.spring.DTO.AffinageRuleRequest;
 import com.yet.spring.entity.AffinageRules;
-import com.yet.spring.entity.CheeseTypes;
-import com.yet.spring.repository.AffinageRulesRepository;
-import com.yet.spring.repository.CheeseTypesRepository;
+import com.yet.spring.entity.Users;
 import com.yet.spring.service.AffinageRulesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,25 +17,35 @@ public class AffinageRulesController {
     @Autowired
     private AffinageRulesService affinageRulesService;
 
+    @Autowired
+    private AccessCheck accessCheck;
+
     @PostMapping
-    public void addNewAffinageRules(@RequestBody AffinageRuleRequest request) {
+    public void addNewAffinageRules(@RequestBody AffinageRuleRequest request,
+                                    @RequestAttribute("currentUser") Users user) {
+        accessCheck.check(user, "admin");
         affinageRulesService.addNewAffinageRule(request);
     }
 
     @GetMapping
-    public List<AffinageRules> getAllAffinageRules() {
+    public List<AffinageRules> getAllAffinageRules(@RequestAttribute("currentUser") Users user) {
+        accessCheck.check(user, "admin");
         return affinageRulesService.getRules();
     }
 
     @PutMapping("/{id}")
     public AffinageRules updateAffinageRule(@PathVariable Long id,
-                                            @RequestBody AffinageRuleRequest request) {
+                                            @RequestBody AffinageRuleRequest request,
+                                            @RequestAttribute("currentUser") Users user) {
+        accessCheck.check(user, "admin");
         return affinageRulesService.updateAffinageRule(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteAffinageRule(@PathVariable Long id) {
+    public void deleteAffinageRule(@PathVariable Long id,
+                                   @RequestAttribute("currentUser") Users user) {
+        accessCheck.check(user, "admin");
         affinageRulesService.deleteAffinageRule(id);
     }
 }

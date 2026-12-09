@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/cheese")
-public class CheeeseBatchesController {
+public class CheeseBatchesController {
 
     @Autowired
     private CheeseBatchesService cheeseBatchesService;

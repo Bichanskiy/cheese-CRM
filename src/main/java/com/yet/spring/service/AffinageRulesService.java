@@ -25,9 +25,18 @@ public class AffinageRulesService {
 
     @Transactional
     public void addNewAffinageRule(AffinageRuleRequest request){
+        if (request.getCheeseTypeId() == null
+                || request.getActionName() == null
+                || request.getActionName().isBlank()
+                || request.getActionName().strip().length() > 255
+                || request.getRepeat() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Укажи вид сыра, действие до 255 символов и положительный интервал");
+        }
         CheeseTypes cheeseType = cheeseTypesRepository
                 .findById(request.getCheeseTypeId())
-                .orElseThrow(() -> new EntityNotFoundException("CheeseType not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Вид сыра не найден"));
         AffinageRules affinageRule = new AffinageRules();
         affinageRule.setCheeseType(cheeseType);
         affinageRule.setActionName(request.getActionName());

@@ -4,6 +4,7 @@ import com.yet.spring.entity.Suppliers;
 import com.yet.spring.repository.SuppliersRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -27,7 +28,16 @@ public class SuppliersService {
 
     @Transactional
     public void deleteSuppliersById(Long id) {
-        suppliersRepository.deleteById(id);
+        Suppliers supplier = suppliersRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Поставщик не найден"));
+        try {
+            suppliersRepository.delete(supplier);
+            suppliersRepository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Нельзя удалить поставщика, к которому привязаны партии молока", e);
+        }
     }
 
     @Transactional
